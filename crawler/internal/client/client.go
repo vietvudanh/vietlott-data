@@ -87,6 +87,28 @@ func (c *Client) wait(ctx context.Context) error {
 	}
 }
 
+var vietlottGetHeaders = map[string]string{
+	"User-Agent":      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+	"Accept":          "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+	"Accept-Language": "en-US,en;q=0.9",
+	"Referer":         "https://vietlott.vn/vi/",
+	"Connection":      "keep-alive",
+}
+
+// Get sends an HTTP GET request with the shared retry, header, and rate-limit policy.
+func (c *Client) Get(ctx context.Context, endpoint string) ([]byte, error) {
+	return c.getBytes(ctx, endpoint)
+}
+
+func (c *Client) get(ctx context.Context, endpoint string) (string, error) {
+	raw, err := c.getBytes(ctx, endpoint)
+	return string(raw), err
+}
+
+func (c *Client) getBytes(ctx context.Context, endpoint string) ([]byte, error) {
+	return c.doBytes(ctx, http.MethodGet, endpoint, nil, vietlottGetHeaders)
+}
+
 func (c *Client) post(ctx context.Context, endpoint string, body any) (string, error) {
 	data, err := json.Marshal(body)
 	if err != nil {
@@ -97,16 +119,24 @@ func (c *Client) post(ctx context.Context, endpoint string, body any) (string, e
 }
 
 func (c *Client) postBytes(ctx context.Context, endpoint string, data []byte) ([]byte, error) {
+	return c.doBytes(ctx, http.MethodPost, endpoint, data, vietlottHeaders)
+}
+
+func (c *Client) doBytes(ctx context.Context, method, endpoint string, data []byte, headers map[string]string) ([]byte, error) {
 	var last error
 	for attempt := 1; attempt <= maxAttempts; attempt++ {
 		if err := c.wait(ctx); err != nil {
 			return nil, err
 		}
-		req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(data))
+		var bodyReader io.Reader
+		if data != nil {
+			bodyReader = bytes.NewReader(data)
+		}
+		req, err := http.NewRequestWithContext(ctx, method, endpoint, bodyReader)
 		if err != nil {
 			return nil, fmt.Errorf("create request: %w", err)
 		}
-		for k, v := range vietlottHeaders {
+		for k, v := range headers {
 			req.Header.Set(k, v)
 		}
 		res, err := c.http.Do(req)

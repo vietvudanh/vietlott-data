@@ -30,6 +30,7 @@ power655_config = ProductConfig(
     max_value=55,
     size_output=6,
     interval=timedelta(days=2),
+    page_size=15,
     use_cookies=False,
 )
 power645_config = ProductConfig(
@@ -39,6 +40,7 @@ power645_config = ProductConfig(
     max_value=45,
     size_output=6,
     interval=timedelta(days=2),
+    page_size=15,
     use_cookies=False,
 )
 power535_config = ProductConfig(
@@ -48,6 +50,7 @@ power535_config = ProductConfig(
     max_value=35,
     size_output=5,
     interval=timedelta(days=2),
+    page_size=15,
     use_cookies=False,
 )
 keno_config = ProductConfig(
@@ -59,7 +62,7 @@ keno_config = ProductConfig(
     interval=timedelta(minutes=8),
     default_index_to=24,
     num_thread=20,
-    page_size=6,
+    page_size=10,
     use_cookies=False,
 )
 
@@ -72,7 +75,7 @@ p3d_config = ProductConfig(
     interval=timedelta(days=2),
     default_index_to=1,
     num_thread=20,
-    page_size=5,
+    page_size=15,
     use_cookies=False,
 )
 
@@ -85,7 +88,7 @@ p3d_pro_config = ProductConfig(
     interval=timedelta(days=2),
     default_index_to=1,
     num_thread=20,
-    page_size=5,
+    page_size=15,
     use_cookies=False,
 )
 
@@ -98,7 +101,7 @@ bingo18_config = ProductConfig(
     interval=timedelta(minutes=5),  # Bingo18 runs frequently throughout the day
     default_index_to=24,
     num_thread=10,
-    page_size=6,
+    page_size=10,
     use_cookies=False,
 )
 

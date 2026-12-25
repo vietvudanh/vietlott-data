@@ -1,15 +1,16 @@
 from typing import Dict, List
 
-import pendulum
 from bs4 import BeautifulSoup
 
-from vietlott.crawler.products.base import BaseProduct
+from vietlott.crawler.products.base import BaseProduct, extract_html_content, keno_labels, parse_date, parse_id
 from vietlott.crawler.schema.requests import RequestKeno
 
 
 class ProductKeno(BaseProduct):
     name = "keno"
-    url = "https://vietlott.vn/ajaxpro/Vietlott.PlugIn.WebParts.GameKenoCompareWebPart,Vietlott.PlugIn.WebParts.ashx"
+    url = "https://vietlott.vn/vi/san-pham/keno/ket-qua.html"
+    home_slug = "/keno/"
+    media_file = "keno.json"
 
     org_body = RequestKeno(
         DrawDate="",
@@ -17,53 +18,50 @@ class ProductKeno(BaseProduct):
         GameId="6",
         ORenderInfo=BaseProduct.orender_info_default,
         OddEven=2,
-        PageIndex=1,
+        PageIndex=0,
         ProcessType=0,
         TotalRow=112453,
         UpperLower=2,
         number="",
     )
 
-    def process_result(self, params, body: dict, res_json: dict, task_data: dict) -> List[Dict]:
-        """process result for keno
+    def process_result(self, params, body: dict, res_data, task_data: dict) -> List[Dict]:
+        """Parse Keno results from the redesigned div.kn-kq__table HTML layout."""
+        html_content = extract_html_content(res_data)
+        if not html_content:
+            return []
 
-        Args:
-            params (dict): _description_
-            body (dict): _description_
-            res_json (dict): _description_
-            task_data (dict): contains keys
-                run_date_str:
-                    date to run (only get this date)
+        soup = BeautifulSoup(html_content, "lxml")
+        table = soup.select_one("div.kn-kq__table table") or soup.select_one("table")
+        if table is None:
+            return []
+        rows = table.select("tbody tr") or table.select("tr")
 
-
-        Returns:
-            List[Dict]: _description_
-        """
-        soup = BeautifulSoup(res_json.get("value", {}).get("HtmlContent"), "lxml")
-        # run_date_str = task_data["run_date_str"]
-        data = []
-        for i, tr in enumerate(soup.select("table tr")):
-            if i == 0:
-                continue
+        data: List[Dict] = []
+        for tr in rows:
+            th = tr.find("th")
             tds = tr.find_all("td")
-            row = {}
+            if th is None or len(tds) < 2:
+                continue
 
-            #
-            td_a = tds[0].find_all("a")
-            row["date"] = pendulum.from_format(td_a[0].text, "DD/MM/YYYY").to_date_string()
+            draw_id = parse_id(th.get_text(), keep_hash=True)
+            draw_date = parse_date(tds[0].get_text(" ", strip=True))
+            if not draw_id or not draw_date:
+                continue
 
-            # if row["date"] != run_date_str:
-            #     logger.error("wrong date instance %s != %s", row["date"], run_date_str)
-            #     continue
+            ball_spans = tds[1].select("div.kn-kq__balls span.kn-ball") or tds[1].select("span.kn-ball")
+            nums = [int(span.get_text(strip=True)) for span in ball_spans if span.get_text(strip=True).isdigit()]
+            if len(nums) != 20:
+                continue
 
-            row["id"] = td_a[1].text
-
-            #
-            row["result"] = [int(span.text) for span in tds[1].find_all("span")]
-
-            #
-            row["big_small"] = tds[2].text
-            row["odd_even"] = tds[3].text
-
-            data.append(row)
+            big_small, odd_even = keno_labels(nums)
+            data.append(
+                {
+                    "date": draw_date,
+                    "id": draw_id,
+                    "result": nums,
+                    "big_small": big_small,
+                    "odd_even": odd_even,
+                }
+            )
         return data

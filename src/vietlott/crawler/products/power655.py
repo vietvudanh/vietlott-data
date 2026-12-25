@@ -3,13 +3,16 @@ from typing import Dict, List
 
 from bs4 import BeautifulSoup
 
-from vietlott.crawler.products.base import BaseProduct
+from vietlott.crawler.products.base import BaseProduct, extract_html_content, parse_date, parse_id
 from vietlott.crawler.schema.requests import RequestPower655
 
 
 class ProductPower655(BaseProduct):
     name = "power_655"
-    url = "https://vietlott.vn/ajaxpro/Vietlott.PlugIn.WebParts.Game655CompareWebPart,Vietlott.PlugIn.WebParts.ashx"
+    url = "https://vietlott.vn/vi/san-pham/power-6-55/ket-qua.html"
+    home_slug = "/power-6-55/"
+    media_file = "power655.json"
+    expected_numbers = 7
     page_to_run = 1  # roll every 2 days
 
     stored_data_dtype = {
@@ -32,29 +35,43 @@ class ProductPower655(BaseProduct):
     def __init__(self):
         super(ProductPower655, self).__init__()
 
-    def process_result(self, params, body, res_json, task_data) -> List[Dict]:
-        """
-        process 645/655 result
-        :param params:
-        :param body:
-        :param res_json:
-        :param task_data:
-        :return: list of dict data {date, id, result, process_time}
-        """
-        soup = BeautifulSoup(res_json.get("value", {}).get("HtmlContent"), "lxml")
-        data = []
-        for i, tr in enumerate(soup.select("table tr")):
-            if i == 0:
-                continue
+    def process_result(self, params, body, res_data, task_data) -> List[Dict]:
+        """Parse Power 6/55, Mega 6/45, or Lotto 5/35 results from the new HTML table."""
+        html_content = extract_html_content(res_data)
+        if not html_content:
+            return []
+
+        soup = BeautifulSoup(html_content, "lxml")
+        table = soup.select_one("div.mg-kq__table table") or soup.select_one("table")
+        if table is None:
+            return []
+        rows = table.select("tbody tr") or table.select("tr")
+
+        data: List[Dict] = []
+        process_time = datetime.now().isoformat()
+        for tr in rows:
+            th = tr.find("th")
             tds = tr.find_all("td")
-            row = {}
+            if th is None or len(tds) < 2:
+                continue
 
-            row["date"] = datetime.strptime(tds[0].text, "%d/%m/%Y").strftime("%Y-%m-%d")
-            row["id"] = tds[1].text
+            id_span = th.select_one("span.mg-kq__id")
+            draw_id = parse_id(id_span.get_text() if id_span else th.get_text(), keep_hash=False)
+            draw_date = parse_date(tds[0].get_text(" ", strip=True))
+            if not draw_id or not draw_date:
+                continue
 
-            # last number of special
-            row["result"] = [int(span.text) for span in tds[2].find_all("span") if span.text.strip() != "|"]
-            row["process_time"] = datetime.now().isoformat()
+            ball_spans = tds[1].select("span.mg-balls span.mg-ball") or tds[1].select("span.mg-ball")
+            numbers = [int(span.get_text(strip=True)) for span in ball_spans if span.get_text(strip=True).isdigit()]
+            if len(numbers) != self.expected_numbers:
+                continue
 
-            data.append(row)
+            data.append(
+                {
+                    "date": draw_date,
+                    "id": draw_id,
+                    "result": numbers,
+                    "process_time": process_time,
+                }
+            )
         return data

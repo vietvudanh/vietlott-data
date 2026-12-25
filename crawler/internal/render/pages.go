@@ -175,7 +175,7 @@ func pageHeaderHTML(title, description, canonicalPath, lang, altHrefVi, altHrefE
                             </svg>
                         </div>
                         <span>Vietlott Data</span>
-                        <span class="brand-version">v0.3.0</span>
+                        <span class="brand-version">v0.4.0</span>
                     </a>
                     <ul class="nav-menu">
                         <li><a href="../" class="nav-link">Home (VI)</a></li>

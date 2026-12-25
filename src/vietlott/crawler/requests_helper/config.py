@@ -28,4 +28,13 @@ headers = {
     "Sec-Fetch-Site": "same-origin",
 }
 
+get_headers = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+    "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://vietlott.vn/vi/",
+    "Connection": "keep-alive",
+}
+
 TIMEOUT = 20
+MAX_ATTEMPTS = 3

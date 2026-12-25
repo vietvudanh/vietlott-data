@@ -14,6 +14,16 @@ git pull --rebase --autostash origin main
 
 echo "pwd $(pwd)"
 
+if [[ ! -x ./bin/vietlott-crawler ]]; then
+  if command -v go >/dev/null 2>&1; then
+    echo "bin/vietlott-crawler not found; building..."
+    make build-crawler
+  else
+    echo "error: bin/vietlott-crawler is missing and go is not installed (run 'make build-crawler' or 'make deploy')" >&2
+    exit 1
+  fi
+fi
+
 # sync fetches the latest draws and backfills missing ones for every product;
 # a failing product must not block rendering and committing the others
 ./bin/vietlott-crawler sync --all --max-draws "$MAX_DRAWS" || echo "sync reported failures"
