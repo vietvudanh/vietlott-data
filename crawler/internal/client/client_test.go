@@ -56,6 +56,25 @@ func TestPermanentHTTPErrorIsNotRetried(t *testing.T) {
 	}
 }
 
+func TestClientGetRetriesAndSetsHeaders(t *testing.T) {
+	var calls atomic.Int32
+	h := &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if r.Method != http.MethodGet || r.Header.Get("User-Agent") == "" || r.Header.Get("X-AjaxPro-Method") != "" {
+			t.Errorf("unexpected GET request: method=%s headers=%v", r.Method, r.Header)
+		}
+		n := calls.Add(1)
+		status, body := http.StatusBadGateway, `down`
+		if n == 2 {
+			status, body = http.StatusOK, `<html>ok</html>`
+		}
+		return &http.Response{StatusCode: status, Body: io.NopCloser(strings.NewReader(body)), Header: make(http.Header)}, nil
+	})}
+	got, err := NewClientWithHTTPClient(h).get(context.Background(), "http://example.test/page")
+	if err != nil || got != "<html>ok</html>" || calls.Load() != 2 {
+		t.Fatalf("got %q, %v after %d calls", got, err, calls.Load())
+	}
+}
+
 type roundTripFunc func(*http.Request) (*http.Response, error)
 
 func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }

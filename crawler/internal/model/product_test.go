@@ -15,13 +15,13 @@ func TestLookupProductRegistry(t *testing.T) {
 		resultKind string
 		pageSize   int
 	}{
-		{"power655", "power655.jsonl", 5, "", 1, "number", 8},
-		{"power645", "power645.jsonl", 5, "", 198, "number", 8},
-		{"power535", "power535.jsonl", 5, "", 1, "number", 8},
-		{"keno", "keno.jsonl", 7, "#", 110271, "keno", 6},
-		{"bingo18", "bingo18.jsonl", 7, "", 83123, "bingo18", 6},
-		{"3d", "3d.jsonl", 5, "", 1, "3d", 5},
-		{"3d_pro", "3d_pro.jsonl", 5, "", 1, "3d", 5},
+		{"power655", "power655.jsonl", 5, "", 1, "number", 15},
+		{"power645", "power645.jsonl", 5, "", 198, "number", 15},
+		{"power535", "power535.jsonl", 5, "", 1, "number", 15},
+		{"keno", "keno.jsonl", 7, "#", 110271, "keno", 10},
+		{"bingo18", "bingo18.jsonl", 7, "", 83123, "bingo18", 10},
+		{"3d", "3d.jsonl", 5, "", 1, "3d", 15},
+		{"3d_pro", "3d_pro.jsonl", 5, "", 1, "3d", 15},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

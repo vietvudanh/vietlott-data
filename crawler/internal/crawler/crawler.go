@@ -19,6 +19,12 @@ type ProductAdapter interface {
 	FetchPage(context.Context, int) ([]model.Draw, error)
 }
 
+// DrawFetcher is an optional interface implemented by adapters whose listing
+// pages omit full draw details (such as Max 3D and Max 3D Pro).
+type DrawFetcher interface {
+	FetchDraw(context.Context, int) (model.Draw, error)
+}
+
 // SyncReport describes the result of synchronizing one product.
 type SyncReport struct {
 	Product   model.ProductName
@@ -262,9 +268,23 @@ pages:
 	}
 
 	for _, id := range ids {
-		if _, ok := found[id]; !ok {
-			report.FailedIDs = append(report.FailedIDs, id)
+		if _, ok := found[id]; ok {
+			continue
 		}
+		if df, ok := adapter.(DrawFetcher); ok && ctx.Err() == nil {
+			draw, err := df.FetchDraw(ctx, id)
+			if err == nil && draw != nil {
+				if norm, normErr := model.NormalizeID(draw.GetID()); normErr == nil && norm.Number == id {
+					found[id] = draw
+					unflushed = append(unflushed, draw)
+					continue
+				}
+			} else if err != nil && pageErr == nil {
+				pageErr = err
+				failedPage = 0
+			}
+		}
+		report.FailedIDs = append(report.FailedIDs, id)
 	}
 	sort.Ints(report.FailedIDs)
 
