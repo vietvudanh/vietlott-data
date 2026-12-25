@@ -97,3 +97,8 @@ uv run ruff check --select I --fix ./src && uv run ruff format ./src
 ### PyPI Publishing
 - Workflow: `.github/workflows/publish-to-pypi.yaml`
 - Automatically triggers when a new version tag starting with `v` (e.g. `v0.2.7`) is pushed to GitHub.
+
+### Crawler Release Binaries
+- Workflow: `.github/workflows/release-crawler.yml`
+- Automatically triggers on `v*` tag pushes (and supports manual `workflow_dispatch` for an existing tag such as `v0.4.0`).
+- Runs `go vet ./...` and `go test ./...`, then cross-compiles static `vietlott-crawler` binaries for `linux/amd64`, `linux/arm64`, `darwin/amd64`, and `darwin/arm64` along with `checksums.txt`, and attaches them to the GitHub Release.
