@@ -4,14 +4,16 @@ from vietlott.crawler.schema.requests import RequestPower655
 
 
 class ProductPower645(ProductPower655):
-    """Power 6/45 product. Subclass ProductPower655 to reuse HTML parsing logic
-    since the response HTML structure is the same for 6/55 and 6/45.
+    """Mega 6/45 product. Reuses ProductPower655 parsing since the redesigned
+    div.mg-kq__table HTML layout is identical for Power 6/55 and Mega 6/45.
     """
 
     name = "power_645"
-    url = "https://vietlott.vn/ajaxpro/Vietlott.PlugIn.WebParts.Game645CompareWebPart,Vietlott.PlugIn.WebParts.ashx"
+    url = "https://vietlott.vn/vi/san-pham/mega-6-45/ket-qua.html"
+    home_slug = "/mega-6-45/"
+    media_file = "mega645.json"
+    expected_numbers = 6
 
-    # 645 expects ArrayNumbers length 6 (rows) x 18 (cols) instead of 5 rows for 655
     org_body = RequestPower655(
         ORenderInfo=BaseProduct.orender_info_default,
         Key="8290fce2",

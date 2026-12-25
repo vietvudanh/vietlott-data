@@ -21,4 +21,4 @@ def test_keno_config():
 
     instance = product_class()
     assert instance.name == "keno"
-    assert "GameKenoCompareWebPart" in instance.url
+    assert "keno/ket-qua.html" in instance.url
