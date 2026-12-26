@@ -180,6 +180,16 @@ func daysTable(rows []DaysRow) string {
 	return MarkdownTable([]string{"result", "last_date", "days_since"}, out)
 }
 
+func daysTableBalanced(rows []DaysRow) string {
+	cols := []string{"result", "last_date", "days_since"}
+	out := make([][]string, 0, len(rows))
+	for _, r := range rows {
+		out = append(out, []string{strconv.Itoa(r.Result), formatDate(r.LastDate), strconv.Itoa(r.Days)})
+	}
+	cols, out = BalanceColumns(cols, out, 20)
+	return MarkdownTable(cols, out)
+}
+
 func filterSince(draws []Draw, cutoff time.Time) []Draw {
 	out := draws[:0:0]
 	for _, d := range draws {
@@ -238,7 +248,7 @@ func dataOverview(dataDir string) string {
 
 func power655Analysis(draws []Draw, now time.Time) string {
 	if len(draws) == 0 {
-		return "## Power 6/55 Analysis\n\n> No data available for analysis.\n"
+		return "## Power 6/55 Analysis\n\n> No data available for analysis."
 	}
 	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
 	statsAll := freqTable(Frequency(draws))
@@ -278,8 +288,7 @@ func power655Analysis(draws []Draw, now time.Time) string {
 	b.WriteString("\n\n### Top 10 Numbers by Days Since Last Appearance\n")
 	b.WriteString(daysTable(top10))
 	b.WriteString("\n\n### Days Since Last Appearance - All Numbers\n")
-	b.WriteString(daysTable(byResult))
-	b.WriteString("\n\n")
+	b.WriteString(daysTableBalanced(byResult))
 	return b.String()
 }
 
@@ -289,20 +298,16 @@ func RenderReadme(dataDir string, now time.Time) (string, error) {
 	if err != nil {
 		power655 = nil
 	}
-	var b strings.Builder
-	b.WriteString(readmeHeader)
-	b.WriteString("\n\n")
-	b.WriteString(readmeTOC)
-	b.WriteString("\n\n## Predictions\n\nPrediction models are at [/src/machine_learning](./src/machine_learning/).\n\nFor background on these models, see the [Machine Learning README](./src/machine_learning/).\n\n## Data Statistics\n\n")
-	b.WriteString(dataOverview(dataDir))
-	b.WriteString("\n\n")
-	b.WriteString(power655Analysis(power655, now))
-	b.WriteString("\n\n")
-	b.WriteString(readmeHowItWorks)
-	b.WriteString("\n\n")
-	b.WriteString(readmeInstall)
-	b.WriteString("\n")
-	return b.String(), nil
+	sections := []string{
+		strings.TrimSpace(readmeHeader),
+		strings.TrimSpace(readmeTOC),
+		"## Predictions\n\nPrediction models are at [/src/machine_learning](./src/machine_learning/).\n\nFor background on these models, see the [Machine Learning README](./src/machine_learning/).",
+		"## Data Statistics\n\n" + dataOverview(dataDir),
+		strings.TrimSpace(power655Analysis(power655, now)),
+		strings.TrimSpace(readmeHowItWorks),
+		strings.TrimSpace(readmeInstall),
+	}
+	return strings.Join(sections, "\n\n") + "\n", nil
 }
 
 // WriteReadme renders and writes readme.md into root.

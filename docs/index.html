@@ -286,10 +286,7 @@
         <main class="container">
             <!-- Hero Section -->
             <section class="hero-section">
-                <div class="hero-pill">
-                    <span class="status-dot"></span>
-                    <span data-vi="Nền tảng Dữ liệu Xổ số Mở" data-en="Open Lottery Data Platform">Nền tảng Dữ liệu Xổ số Mở</span>
-                </div>
+                <span class="hero-eyebrow" data-vi="Nền tảng Dữ liệu Xổ số Mở" data-en="Open Lottery Data Platform">Nền tảng Dữ liệu Xổ số Mở</span>
                 <!-- Hero Title & Subtitle -->
                 <h1
                     class="hero-title"
@@ -303,7 +300,7 @@
                     data-vi="Tải miễn phí toàn bộ lịch sử kết quả Power 6/55, Mega 6/45, Power 5/35, Keno, Max 3D & Bingo18 dạng NDJSON chuẩn — thu thập tự động hàng ngày từ vietlott.vn"
                     data-en="Free NDJSON downloads of complete historical results for Power 6/55, Mega 6/45, Power 5/35, Keno, Max 3D & Bingo18 — crawled and updated daily from vietlott.vn"
                 >
-                    Tải miễn phí toàn bộ lịch sử kết quả Power 6/55, Mega 6/45, Power 5/35, Keno, Max 3D & Bingo18 dạng NDJSON chuẩn — thu thập tự động hàng ngày từ vietlott.vn
+                    Tải miễn phí toàn bộ lịch sử kết quả Power 6/55, Mega 6/45, Power 5/35, Keno, Max 3D &amp; Bingo18 dạng NDJSON chuẩn — thu thập tự động hàng ngày từ vietlott.vn
                 </p>
 
                 <!-- Badges -->
@@ -347,26 +344,42 @@
                         <span data-vi="Xem Thống kê Dữ liệu" data-en="Explore Statistics">Xem Thống kê Dữ liệu</span>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </a>
+                    <a href="#analysis" class="btn btn-secondary">
+                        <span data-vi="Ma trận Power 6/55" data-en="Power 6/55 Matrix">Ma trận Power 6/55</span>
+                    </a>
                     <a href="https://github.com/vietvudanh/vietlott-data" target="_blank" class="btn btn-secondary">
                         <span data-vi="Mã nguồn GitHub" data-en="GitHub Repository">Mã nguồn GitHub</span>
                     </a>
                 </div>
             </section>
 
-            <!-- Project Overview Card -->
+            <!-- Compact Overview Strip -->
             <section class="section" id="overview">
-                <div class="card">
-                    <div class="section-header" style="margin-bottom: 0.75rem;">
-                        <span class="section-eyebrow" data-vi="Giới thiệu Dự án" data-en="About This Project">Giới thiệu Dự án</span>
-                        <h2 data-vi="Dữ liệu Xổ số Minh bạch & Toàn diện" data-en="Transparent & Comprehensive Lottery Data">Dữ liệu Xổ số Minh bạch & Toàn diện</h2>
+                <div class="overview-strip">
+                    <div class="overview-metrics">
+                        <div class="metric-chip">
+                            <span class="metric-value">7</span>
+                            <span class="metric-label" data-vi="Sản phẩm Vietlott chính thức" data-en="Official Vietlott Games">Sản phẩm Vietlott chính thức</span>
+                        </div>
+                        <div class="metric-chip">
+                            <span class="metric-value">2017 → Now</span>
+                            <span class="metric-label" data-vi="Lịch sử đầy đủ từ kỳ đầu" data-en="Full History Since First Draw">Lịch sử đầy đủ từ kỳ đầu</span>
+                        </div>
+                        <div class="metric-chip">
+                            <span class="metric-value">NDJSON</span>
+                            <span class="metric-label" data-vi="Tối ưu cho Polars & Pandas" data-en="Polars & Pandas Ready">Tối ưu cho Polars &amp; Pandas</span>
+                        </div>
+                        <div class="metric-chip">
+                            <span class="metric-value">MIT · Daily</span>
+                            <span class="metric-label" data-vi="Miễn phí, tự động cập nhật" data-en="Free, Auto-Updated Daily">Miễn phí, tự động cập nhật</span>
+                        </div>
                     </div>
                     <p
-                        data-vi="Dự án tự động thu thập và phân tích dữ liệu xổ số Việt Nam từ vietlott.vn, cung cấp thống kê và phân tích toàn diện cho tất cả các sản phẩm xổ số chính. Dữ liệu được lưu trữ dạng NDJSON chuẩn, sẵn sàng cho phân tích thống kê, mô hình máy học và ứng dụng khai phá dữ liệu."
-                        data-en="This project automatically crawls and analyzes Vietnamese lottery data from vietlott.vn, providing comprehensive statistics and insights for all major lottery products. Data is stored in standard NDJSON format, ready for statistical analysis, machine learning models, and data exploration."
+                        class="overview-summary"
+                        data-vi="Thu thập tự động từ vietlott.vn với cơ chế phát hiện và bổ sung kỳ quay bị thiếu — sẵn sàng cho phân tích thống kê, mô hình máy học và khai phá dữ liệu."
+                        data-en="Automatically crawled from vietlott.vn with missing-draw detection and backfilling — ready for statistical analysis, machine learning, and data exploration."
                     >
-                        Dự án tự động thu thập và phân tích dữ liệu xổ số Việt Nam từ
-                        <a href="https://vietlott.vn/" target="_blank" rel="noreferrer">vietlott.vn</a>,
-                        cung cấp thống kê và phân tích toàn diện cho tất cả các sản phẩm xổ số chính. Dữ liệu được lưu trữ dạng NDJSON chuẩn, sẵn sàng cho phân tích thống kê, mô hình máy học và ứng dụng khai phá dữ liệu.
+                        Thu thập tự động từ <a href="https://vietlott.vn/" target="_blank" rel="noreferrer">vietlott.vn</a> với cơ chế phát hiện và bổ sung kỳ quay bị thiếu — sẵn sàng cho phân tích thống kê, mô hình máy học và khai phá dữ liệu.
                     </p>
                 </div>
             </section>
@@ -378,7 +391,7 @@
                     <h2 class="section-title" data-vi="Thống kê Dữ liệu Các Sản phẩm" data-en="Lottery Products Statistics">Thống kê Dữ liệu Các Sản phẩm</h2>
                     <p class="section-description" data-vi="Cập nhật tự động từ kho dữ liệu JSONL đã thu thập" data-en="Automatically synchronized with repository JSONL datasets">Cập nhật tự động từ kho dữ liệu JSONL đã thu thập</p>
                 </div>
-                <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="card card-flush">
                     <div class="stats-table">
                         <table>
                             <thead>
@@ -726,389 +739,457 @@
                             </a>
                         </div>
                     </div>
+
+                    <!-- Developer Resources (completes 4x2 grid) -->
+                    <div class="product-card card-dev">
+                        <div>
+                            <div class="product-header">
+                                <div class="product-title-group">
+                                    <div class="product-icon-badge">DEV</div>
+                                    <div>
+                                        <h3 data-vi="Schema & Python" data-en="Schema & Python">Schema &amp; Python</h3>
+                                        <div class="status-indicator">
+                                            <span class="status-dot"></span>
+                                            <span data-vi="NDJSON · Polars" data-en="NDJSON · Polars">NDJSON · Polars</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="product-tag">Docs</span>
+                            </div>
+                            <p data-vi="Tài liệu chi tiết cấu trúc trường dữ liệu, quy tắc số đặc biệt và ví dụ mã nguồn Polars/Pandas." data-en="Full field definitions, bonus-number rules, and ready-to-run Polars/Pandas recipes.">
+                                Tài liệu chi tiết cấu trúc trường dữ liệu, quy tắc số đặc biệt và ví dụ mã nguồn Polars/Pandas.
+                            </p>
+                        </div>
+                        <div class="product-footer">
+                            <a href="data-schema/" class="btn btn-primary btn-sm">
+                                <span data-vi="Cấu trúc Schema" data-en="Data Schema">Cấu trúc Schema</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </a>
+                            <a href="python-examples/" class="btn btn-secondary btn-sm">
+                                <span data-vi="Ví dụ Python" data-en="Python">Ví dụ Python</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </section>
 
             <!-- Days Since Last Appearance (Power 6/55) -->
             <!-- BEGIN_DAYS_SINCE_SECTION -->
             <section class="section" id="analysis">
-                <div class="section-header">
-                    <span class="section-eyebrow" data-vi="Phân tích Thống kê" data-en="Statistical Analysis">Phân tích Thống kê</span>
-                    <h2
-                        class="section-title"
-                        data-vi="Phân tích Power 6/55 - Số ngày vắng mặt"
-                        data-en="Power 6/55 - Days Since Last Appearance"
-                    >
-                        Power 6/55 - Days Since Last Appearance
-                    </h2>
-                </div>
-                <div class="card">
-                    <h3
-                        style="margin-bottom: 1rem"
-                        data-vi="Top 10 số lâu chưa xuất hiện"
-                        data-en="Top 10 Numbers by Days Since Last Appearance"
-                    >
-                        Top 10 số lâu chưa xuất hiện
-                    </h3>
-                    <div class="stats-table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th data-vi="Số" data-en="Number">Số</th>
-                                    <th data-vi="Lần xuất hiện cuối" data-en="Last Appearance">Lần xuất hiện cuối</th>
-                                    <th data-vi="Số ngày vắng mặt" data-en="Days Since">Số ngày vắng mặt</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>22</strong></td>
-                                    <td>2026-11-03</td>
-                                    <td>53</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>31</strong></td>
-                                    <td>2026-11-03</td>
-                                    <td>53</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>26</strong></td>
-                                    <td>2026-11-07</td>
-                                    <td>49</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>1</strong></td>
-                                    <td>2026-11-10</td>
-                                    <td>46</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>33</strong></td>
-                                    <td>2026-11-12</td>
-                                    <td>44</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>35</strong></td>
-                                    <td>2026-11-12</td>
-                                    <td>44</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>48</strong></td>
-                                    <td>2026-11-12</td>
-                                    <td>44</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>47</strong></td>
-                                    <td>2026-11-14</td>
-                                    <td>42</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>36</strong></td>
-                                    <td>2026-11-24</td>
-                                    <td>32</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>32</strong></td>
-                                    <td>2026-11-26</td>
-                                    <td>30</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                <div class="section-header-row">
+                    <div class="section-header">
+                        <span class="section-eyebrow" data-vi="Phân tích Thống kê" data-en="Statistical Analysis">Phân tích Thống kê</span>
+                        <h2
+                            class="section-title"
+                            data-vi="Power 6/55 — Số ngày vắng mặt"
+                            data-en="Power 6/55 — Days Since Last Appearance"
+                        >
+                            Power 6/55 — Số ngày vắng mặt
+                        </h2>
+                    </div>
+                    <div class="heatmap-legend" aria-label="Days absent legend">
+                        <span class="legend-item"><span class="legend-swatch heat-fresh"></span>0d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-recent"></span>1–14d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-warm"></span>15–29d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-cold"></span>30+d</span>
                     </div>
                 </div>
-                <div class="card" style="margin-top: 1.25rem">
-                    <h3
-                        style="margin-bottom: 1rem"
-                        data-vi="Số ngày từ lần xuất hiện cuối cùng (tất cả các số)"
-                        data-en="Days Since Last Appearance (All Numbers)"
-                    >
-                        Số ngày từ lần xuất hiện cuối cùng (tất cả các số)
-                    </h3>
-                    <div class="stats-table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th data-vi="Số" data-en="Number">Số</th>
-                                    <th data-vi="Lần xuất hiện cuối" data-en="Last Appearance">Lần xuất hiện cuối</th>
-                                    <th data-vi="Số ngày vắng mặt" data-en="Days Since">Số ngày vắng mặt</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>1</strong></td>
-                                    <td>2026-11-10</td>
-                                    <td>46</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>2</strong></td>
-                                    <td>2026-12-19</td>
-                                    <td>7</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>3</strong></td>
-                                    <td>2026-12-12</td>
-                                    <td>14</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>4</strong></td>
-                                    <td>2026-12-24</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>5</strong></td>
-                                    <td>2026-12-22</td>
-                                    <td>4</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>6</strong></td>
-                                    <td>2026-12-19</td>
-                                    <td>7</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>7</strong></td>
-                                    <td>2026-12-26</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>8</strong></td>
-                                    <td>2026-12-05</td>
-                                    <td>21</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>9</strong></td>
-                                    <td>2026-12-19</td>
-                                    <td>7</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>10</strong></td>
-                                    <td>2026-12-19</td>
-                                    <td>7</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>11</strong></td>
-                                    <td>2026-12-05</td>
-                                    <td>21</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>12</strong></td>
-                                    <td>2026-12-15</td>
-                                    <td>11</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>13</strong></td>
-                                    <td>2026-12-01</td>
-                                    <td>25</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>14</strong></td>
-                                    <td>2026-12-24</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>15</strong></td>
-                                    <td>2026-12-08</td>
-                                    <td>18</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>16</strong></td>
-                                    <td>2026-12-10</td>
-                                    <td>16</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>17</strong></td>
-                                    <td>2026-12-12</td>
-                                    <td>14</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>18</strong></td>
-                                    <td>2026-12-24</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>19</strong></td>
-                                    <td>2026-12-24</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>20</strong></td>
-                                    <td>2026-12-26</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>21</strong></td>
-                                    <td>2026-12-26</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>22</strong></td>
-                                    <td>2026-11-03</td>
-                                    <td>53</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>23</strong></td>
-                                    <td>2026-12-17</td>
-                                    <td>9</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>24</strong></td>
-                                    <td>2026-12-17</td>
-                                    <td>9</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>25</strong></td>
-                                    <td>2026-12-05</td>
-                                    <td>21</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>26</strong></td>
-                                    <td>2026-11-07</td>
-                                    <td>49</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>27</strong></td>
-                                    <td>2026-12-19</td>
-                                    <td>7</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>28</strong></td>
-                                    <td>2026-12-03</td>
-                                    <td>23</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>29</strong></td>
-                                    <td>2026-12-08</td>
-                                    <td>18</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>30</strong></td>
-                                    <td>2026-12-01</td>
-                                    <td>25</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>31</strong></td>
-                                    <td>2026-11-03</td>
-                                    <td>53</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>32</strong></td>
-                                    <td>2026-11-26</td>
-                                    <td>30</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>33</strong></td>
-                                    <td>2026-11-12</td>
-                                    <td>44</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>34</strong></td>
-                                    <td>2026-12-22</td>
-                                    <td>4</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>35</strong></td>
-                                    <td>2026-11-12</td>
-                                    <td>44</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>36</strong></td>
-                                    <td>2026-11-24</td>
-                                    <td>32</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>37</strong></td>
-                                    <td>2026-12-10</td>
-                                    <td>16</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>38</strong></td>
-                                    <td>2026-12-05</td>
-                                    <td>21</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>39</strong></td>
-                                    <td>2026-12-17</td>
-                                    <td>9</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>40</strong></td>
-                                    <td>2026-12-15</td>
-                                    <td>11</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>41</strong></td>
-                                    <td>2026-12-12</td>
-                                    <td>14</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>42</strong></td>
-                                    <td>2026-12-12</td>
-                                    <td>14</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>43</strong></td>
-                                    <td>2026-12-12</td>
-                                    <td>14</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>44</strong></td>
-                                    <td>2026-12-26</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>45</strong></td>
-                                    <td>2026-12-26</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>46</strong></td>
-                                    <td>2026-12-26</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>47</strong></td>
-                                    <td>2026-11-14</td>
-                                    <td>42</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>48</strong></td>
-                                    <td>2026-11-12</td>
-                                    <td>44</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>49</strong></td>
-                                    <td>2026-12-12</td>
-                                    <td>14</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>50</strong></td>
-                                    <td>2026-12-05</td>
-                                    <td>21</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>51</strong></td>
-                                    <td>2026-12-26</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>52</strong></td>
-                                    <td>2026-12-01</td>
-                                    <td>25</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>53</strong></td>
-                                    <td>2026-12-17</td>
-                                    <td>9</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>54</strong></td>
-                                    <td>2026-12-10</td>
-                                    <td>16</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>55</strong></td>
-                                    <td>2026-12-17</td>
-                                    <td>9</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                <div class="analysis-grid">
+                    <div class="card analysis-card">
+                        <div class="analysis-card-header">
+                            <h3
+                                data-vi="Top 10 lâu chưa ra"
+                                data-en="Top 10 Longest Absent"
+                            >
+                                Top 10 lâu chưa ra
+                            </h3>
+                            <span class="analysis-card-meta">Max 53d</span>
+                        </div>
+                        <div class="cold-rank-list">
+                            <div class="cold-rank-item is-top3">
+                                <span class="rank-idx">01</span>
+                                <span class="ball-badge">22</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 100%"></div></div>
+                                    <span class="cold-date">2026-11-03</span>
+                                </div>
+                                <span class="cold-days-val">53d</span>
+                            </div>
+                            <div class="cold-rank-item is-top3">
+                                <span class="rank-idx">02</span>
+                                <span class="ball-badge">31</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 100%"></div></div>
+                                    <span class="cold-date">2026-11-03</span>
+                                </div>
+                                <span class="cold-days-val">53d</span>
+                            </div>
+                            <div class="cold-rank-item is-top3">
+                                <span class="rank-idx">03</span>
+                                <span class="ball-badge">26</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 92%"></div></div>
+                                    <span class="cold-date">2026-11-07</span>
+                                </div>
+                                <span class="cold-days-val">49d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">04</span>
+                                <span class="ball-badge">01</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 87%"></div></div>
+                                    <span class="cold-date">2026-11-10</span>
+                                </div>
+                                <span class="cold-days-val">46d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">05</span>
+                                <span class="ball-badge">33</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 83%"></div></div>
+                                    <span class="cold-date">2026-11-12</span>
+                                </div>
+                                <span class="cold-days-val">44d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">06</span>
+                                <span class="ball-badge">35</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 83%"></div></div>
+                                    <span class="cold-date">2026-11-12</span>
+                                </div>
+                                <span class="cold-days-val">44d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">07</span>
+                                <span class="ball-badge">48</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 83%"></div></div>
+                                    <span class="cold-date">2026-11-12</span>
+                                </div>
+                                <span class="cold-days-val">44d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">08</span>
+                                <span class="ball-badge">47</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 79%"></div></div>
+                                    <span class="cold-date">2026-11-14</span>
+                                </div>
+                                <span class="cold-days-val">42d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">09</span>
+                                <span class="ball-badge">36</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 60%"></div></div>
+                                    <span class="cold-date">2026-11-24</span>
+                                </div>
+                                <span class="cold-days-val">32d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">10</span>
+                                <span class="ball-badge">32</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 57%"></div></div>
+                                    <span class="cold-date">2026-11-26</span>
+                                </div>
+                                <span class="cold-days-val">30d</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card analysis-card">
+                        <div class="analysis-card-header">
+                            <h3
+                                data-vi="Ma trận tất cả 55 số (01–55)"
+                                data-en="All 55 Numbers Matrix (01–55)"
+                            >
+                                Ma trận tất cả 55 số (01–55)
+                            </h3>
+                            <div class="heatmap-toolbar">
+                                <div class="segmented-control" role="group" aria-label="Sort numbers">
+                                    <button type="button" class="segmented-btn matrix-sort-btn active" data-sort="num">01→55</button>
+                                    <button type="button" class="segmented-btn matrix-sort-btn" data-sort="days" data-vi="Lâu nhất" data-en="Longest">Lâu nhất</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="number-matrix">
+                            <div class="num-tile heat-cold" data-num="1" data-days="46" title="#01 · 2026-11-10 · 46d">
+                                <span class="num-tile-id">01</span>
+                                <span class="num-tile-days">46d</span>
+                                <span class="num-tile-date">11-10</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="2" data-days="7" title="#02 · 2026-12-19 · 7d">
+                                <span class="num-tile-id">02</span>
+                                <span class="num-tile-days">7d</span>
+                                <span class="num-tile-date">12-19</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="3" data-days="14" title="#03 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">03</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="4" data-days="2" title="#04 · 2026-12-24 · 2d">
+                                <span class="num-tile-id">04</span>
+                                <span class="num-tile-days">2d</span>
+                                <span class="num-tile-date">12-24</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="5" data-days="4" title="#05 · 2026-12-22 · 4d">
+                                <span class="num-tile-id">05</span>
+                                <span class="num-tile-days">4d</span>
+                                <span class="num-tile-date">12-22</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="6" data-days="7" title="#06 · 2026-12-19 · 7d">
+                                <span class="num-tile-id">06</span>
+                                <span class="num-tile-days">7d</span>
+                                <span class="num-tile-date">12-19</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="7" data-days="0" title="#07 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">07</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="8" data-days="21" title="#08 · 2026-12-05 · 21d">
+                                <span class="num-tile-id">08</span>
+                                <span class="num-tile-days">21d</span>
+                                <span class="num-tile-date">12-05</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="9" data-days="7" title="#09 · 2026-12-19 · 7d">
+                                <span class="num-tile-id">09</span>
+                                <span class="num-tile-days">7d</span>
+                                <span class="num-tile-date">12-19</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="10" data-days="7" title="#10 · 2026-12-19 · 7d">
+                                <span class="num-tile-id">10</span>
+                                <span class="num-tile-days">7d</span>
+                                <span class="num-tile-date">12-19</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="11" data-days="21" title="#11 · 2026-12-05 · 21d">
+                                <span class="num-tile-id">11</span>
+                                <span class="num-tile-days">21d</span>
+                                <span class="num-tile-date">12-05</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="12" data-days="11" title="#12 · 2026-12-15 · 11d">
+                                <span class="num-tile-id">12</span>
+                                <span class="num-tile-days">11d</span>
+                                <span class="num-tile-date">12-15</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="13" data-days="25" title="#13 · 2026-12-01 · 25d">
+                                <span class="num-tile-id">13</span>
+                                <span class="num-tile-days">25d</span>
+                                <span class="num-tile-date">12-01</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="14" data-days="2" title="#14 · 2026-12-24 · 2d">
+                                <span class="num-tile-id">14</span>
+                                <span class="num-tile-days">2d</span>
+                                <span class="num-tile-date">12-24</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="15" data-days="18" title="#15 · 2026-12-08 · 18d">
+                                <span class="num-tile-id">15</span>
+                                <span class="num-tile-days">18d</span>
+                                <span class="num-tile-date">12-08</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="16" data-days="16" title="#16 · 2026-12-10 · 16d">
+                                <span class="num-tile-id">16</span>
+                                <span class="num-tile-days">16d</span>
+                                <span class="num-tile-date">12-10</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="17" data-days="14" title="#17 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">17</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="18" data-days="2" title="#18 · 2026-12-24 · 2d">
+                                <span class="num-tile-id">18</span>
+                                <span class="num-tile-days">2d</span>
+                                <span class="num-tile-date">12-24</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="19" data-days="2" title="#19 · 2026-12-24 · 2d">
+                                <span class="num-tile-id">19</span>
+                                <span class="num-tile-days">2d</span>
+                                <span class="num-tile-date">12-24</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="20" data-days="0" title="#20 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">20</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="21" data-days="0" title="#21 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">21</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="22" data-days="53" title="#22 · 2026-11-03 · 53d">
+                                <span class="num-tile-id">22</span>
+                                <span class="num-tile-days">53d</span>
+                                <span class="num-tile-date">11-03</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="23" data-days="9" title="#23 · 2026-12-17 · 9d">
+                                <span class="num-tile-id">23</span>
+                                <span class="num-tile-days">9d</span>
+                                <span class="num-tile-date">12-17</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="24" data-days="9" title="#24 · 2026-12-17 · 9d">
+                                <span class="num-tile-id">24</span>
+                                <span class="num-tile-days">9d</span>
+                                <span class="num-tile-date">12-17</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="25" data-days="21" title="#25 · 2026-12-05 · 21d">
+                                <span class="num-tile-id">25</span>
+                                <span class="num-tile-days">21d</span>
+                                <span class="num-tile-date">12-05</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="26" data-days="49" title="#26 · 2026-11-07 · 49d">
+                                <span class="num-tile-id">26</span>
+                                <span class="num-tile-days">49d</span>
+                                <span class="num-tile-date">11-07</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="27" data-days="7" title="#27 · 2026-12-19 · 7d">
+                                <span class="num-tile-id">27</span>
+                                <span class="num-tile-days">7d</span>
+                                <span class="num-tile-date">12-19</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="28" data-days="23" title="#28 · 2026-12-03 · 23d">
+                                <span class="num-tile-id">28</span>
+                                <span class="num-tile-days">23d</span>
+                                <span class="num-tile-date">12-03</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="29" data-days="18" title="#29 · 2026-12-08 · 18d">
+                                <span class="num-tile-id">29</span>
+                                <span class="num-tile-days">18d</span>
+                                <span class="num-tile-date">12-08</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="30" data-days="25" title="#30 · 2026-12-01 · 25d">
+                                <span class="num-tile-id">30</span>
+                                <span class="num-tile-days">25d</span>
+                                <span class="num-tile-date">12-01</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="31" data-days="53" title="#31 · 2026-11-03 · 53d">
+                                <span class="num-tile-id">31</span>
+                                <span class="num-tile-days">53d</span>
+                                <span class="num-tile-date">11-03</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="32" data-days="30" title="#32 · 2026-11-26 · 30d">
+                                <span class="num-tile-id">32</span>
+                                <span class="num-tile-days">30d</span>
+                                <span class="num-tile-date">11-26</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="33" data-days="44" title="#33 · 2026-11-12 · 44d">
+                                <span class="num-tile-id">33</span>
+                                <span class="num-tile-days">44d</span>
+                                <span class="num-tile-date">11-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="34" data-days="4" title="#34 · 2026-12-22 · 4d">
+                                <span class="num-tile-id">34</span>
+                                <span class="num-tile-days">4d</span>
+                                <span class="num-tile-date">12-22</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="35" data-days="44" title="#35 · 2026-11-12 · 44d">
+                                <span class="num-tile-id">35</span>
+                                <span class="num-tile-days">44d</span>
+                                <span class="num-tile-date">11-12</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="36" data-days="32" title="#36 · 2026-11-24 · 32d">
+                                <span class="num-tile-id">36</span>
+                                <span class="num-tile-days">32d</span>
+                                <span class="num-tile-date">11-24</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="37" data-days="16" title="#37 · 2026-12-10 · 16d">
+                                <span class="num-tile-id">37</span>
+                                <span class="num-tile-days">16d</span>
+                                <span class="num-tile-date">12-10</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="38" data-days="21" title="#38 · 2026-12-05 · 21d">
+                                <span class="num-tile-id">38</span>
+                                <span class="num-tile-days">21d</span>
+                                <span class="num-tile-date">12-05</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="39" data-days="9" title="#39 · 2026-12-17 · 9d">
+                                <span class="num-tile-id">39</span>
+                                <span class="num-tile-days">9d</span>
+                                <span class="num-tile-date">12-17</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="40" data-days="11" title="#40 · 2026-12-15 · 11d">
+                                <span class="num-tile-id">40</span>
+                                <span class="num-tile-days">11d</span>
+                                <span class="num-tile-date">12-15</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="41" data-days="14" title="#41 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">41</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="42" data-days="14" title="#42 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">42</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="43" data-days="14" title="#43 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">43</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="44" data-days="0" title="#44 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">44</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="45" data-days="0" title="#45 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">45</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="46" data-days="0" title="#46 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">46</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="47" data-days="42" title="#47 · 2026-11-14 · 42d">
+                                <span class="num-tile-id">47</span>
+                                <span class="num-tile-days">42d</span>
+                                <span class="num-tile-date">11-14</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="48" data-days="44" title="#48 · 2026-11-12 · 44d">
+                                <span class="num-tile-id">48</span>
+                                <span class="num-tile-days">44d</span>
+                                <span class="num-tile-date">11-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="49" data-days="14" title="#49 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">49</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="50" data-days="21" title="#50 · 2026-12-05 · 21d">
+                                <span class="num-tile-id">50</span>
+                                <span class="num-tile-days">21d</span>
+                                <span class="num-tile-date">12-05</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="51" data-days="0" title="#51 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">51</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="52" data-days="25" title="#52 · 2026-12-01 · 25d">
+                                <span class="num-tile-id">52</span>
+                                <span class="num-tile-days">25d</span>
+                                <span class="num-tile-date">12-01</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="53" data-days="9" title="#53 · 2026-12-17 · 9d">
+                                <span class="num-tile-id">53</span>
+                                <span class="num-tile-days">9d</span>
+                                <span class="num-tile-date">12-17</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="54" data-days="16" title="#54 · 2026-12-10 · 16d">
+                                <span class="num-tile-id">54</span>
+                                <span class="num-tile-days">16d</span>
+                                <span class="num-tile-date">12-10</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="55" data-days="9" title="#55 · 2026-12-17 · 9d">
+                                <span class="num-tile-id">55</span>
+                                <span class="num-tile-days">9d</span>
+                                <span class="num-tile-date">12-17</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1116,46 +1197,47 @@
 
             <!-- BEGIN_MACHINE_LEARNING_SECTION -->
             <section class="section">
-                <a
-                    href="https://github.com/vietvudanh/vietlott-data/blob/main/src/machine_learning"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="ml-card-banner"
-                >
-                    <div class="ml-card-content">
-                        <div class="ml-card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                <div class="banner-grid">
+                    <a
+                        href="https://github.com/vietvudanh/vietlott-data/blob/main/src/machine_learning"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="ml-card-banner"
+                    >
+                        <div class="ml-card-content">
+                            <div class="ml-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                            </div>
+                            <div class="ml-card-text">
+                                <h3 data-vi="Phân tích Machine Learning" data-en="Machine Learning Analysis">Phân tích Machine Learning</h3>
+                                <p data-vi="Khám phá các mô hình dự đoán và backtest dữ liệu xổ số Vietlott" data-en="Explore prediction models and backtesting for Vietlott lottery data">Khám phá các mô hình dự đoán và backtest dữ liệu xổ số Vietlott</p>
+                            </div>
                         </div>
-                        <div class="ml-card-text">
-                            <h3 data-vi="Phân tích Machine Learning →" data-en="Machine Learning Analysis →">Phân tích Machine Learning →</h3>
-                            <p data-vi="Khám phá các mô hình dự đoán và backtest dữ liệu xổ số Vietlott" data-en="Explore prediction models and backtesting for Vietlott lottery data">Khám phá các mô hình dự đoán và backtest dữ liệu xổ số Vietlott</p>
+                        <div class="ml-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </div>
-                    </div>
-                    <div class="ml-card-arrow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </div>
-                </a>
+                    </a>
 
-                <a
-                    href="https://github.com/vietvudanh/vietlott-data/blob/main/docs/BENCHMARK.md"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="ml-card-banner"
-                    style="margin-top: 1rem;"
-                >
-                    <div class="ml-card-content">
-                        <div class="ml-card-icon" style="background-color: #059669;">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <a
+                        href="https://github.com/vietvudanh/vietlott-data/blob/main/docs/BENCHMARK.md"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="ml-card-banner banner-emerald"
+                    >
+                        <div class="ml-card-content">
+                            <div class="ml-card-icon" style="background-color: #059669;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            </div>
+                            <div class="ml-card-text">
+                                <h3 data-vi="So sánh Tốc độ Crawler (Go vs Python)" data-en="Crawler Benchmark (Go vs Python)">So sánh Tốc độ Crawler (Go vs Python)</h3>
+                                <p data-vi="Hiệu năng, độ trễ và tài nguyên RAM giữa bộ cào Go và Python legacy" data-en="Latency, throughput, and memory comparison between Go and legacy Python crawlers">Hiệu năng, độ trễ và tài nguyên RAM giữa bộ cào Go và Python legacy</p>
+                            </div>
                         </div>
-                        <div class="ml-card-text">
-                            <h3 data-vi="So sánh Tốc độ Crawler (Go vs Python) →" data-en="Crawler Performance Benchmark (Go vs Python) →">So sánh Tốc độ Crawler (Go vs Python) →</h3>
-                            <p data-vi="Đánh giá chi tiết hiệu năng, độ trễ và tài nguyên RAM giữa bộ cào Go mới và Python legacy" data-en="Detailed latency, throughput, and memory comparison between the Go and legacy Python crawlers">Đánh giá chi tiết hiệu năng, độ trễ và tài nguyên RAM giữa bộ cào Go mới và Python legacy</p>
+                        <div class="ml-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </div>
-                    </div>
-                    <div class="ml-card-arrow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </div>
-                </a>
+                    </a>
+                </div>
             </section>
             <!-- END_MACHINE_LEARNING_SECTION -->
 
@@ -1164,36 +1246,41 @@
                 <div class="section-header">
                     <span class="section-eyebrow" data-vi="Kiến trúc Dự án" data-en="Architecture">Kiến trúc Dự án</span>
                     <h2 class="section-title" data-vi="Tính năng Nổi bật" data-en="Key Features">Tính năng Nổi bật</h2>
-                    <p class="section-description" data-vi="Quy trình tự động hóa thu thập và xử lý dữ liệu mạnh mẽ" data-en="Robust automated collection and data processing pipeline">Quy trình tự động hóa thu thập và xử lý dữ liệu mạnh mẽ</p>
                 </div>
                 <div class="features-grid">
                     <div class="feature-card">
-                        <div class="feature-icon-wrapper">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <div class="feature-header">
+                            <div class="feature-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            </div>
+                            <h3 data-vi="Tự động Hóa Định kỳ" data-en="Automated Scheduling">Tự động Hóa Định kỳ</h3>
                         </div>
-                        <h3 data-vi="Tự động Hóa Định kỳ" data-en="Automated Scheduling">Tự động Hóa Định kỳ</h3>
-                        <p data-vi="Bộ thu thập chạy định kỳ theo lịch trình chính thức của Vietlott, cập nhật kết quả mới nhất ngay sau mỗi kỳ quay." data-en="Crawler runs on schedule matching official Vietlott draws, fetching fresh results right after every draw.">
-                            Bộ thu thập chạy định kỳ theo lịch trình chính thức của Vietlott, cập nhật kết quả mới nhất ngay sau mỗi kỳ quay.
+                        <p data-vi="Bộ thu thập chạy định kỳ theo lịch quay chính thức của Vietlott, tự phát hiện và bù đắp các kỳ bị thiếu." data-en="Crawler runs on schedule matching official Vietlott draws, automatically detecting and backfilling gaps.">
+                            Bộ thu thập chạy định kỳ theo lịch quay chính thức của Vietlott, tự phát hiện và bù đắp các kỳ bị thiếu.
                         </p>
                     </div>
 
                     <div class="feature-card">
-                        <div class="feature-icon-wrapper">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        <div class="feature-header">
+                            <div class="feature-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            </div>
+                            <h3 data-vi="Định dạng NDJSON Chuẩn" data-en="Standard NDJSON Format">Định dạng NDJSON Chuẩn</h3>
                         </div>
-                        <h3 data-vi="Định dạng NDJSON Chuẩn" data-en="Standard NDJSON Format">Định dạng NDJSON Chuẩn</h3>
-                        <p data-vi="Dữ liệu được lưu trữ dạng Newline Delimited JSON, tối ưu cho xử lý stream, append liên tục và tương thích Polars/Pandas." data-en="Data stored as Newline Delimited JSON, optimized for stream processing, clean appends, and Polars/Pandas.">
-                            Dữ liệu được lưu trữ dạng Newline Delimited JSON, tối ưu cho xử lý stream, append liên tục và tương thích Polars/Pandas.
+                        <p data-vi="Lưu trữ Newline Delimited JSON, tối ưu cho xử lý stream, append liên tục và đọc trực tiếp bằng Polars/Pandas." data-en="Stored as Newline Delimited JSON, optimized for streaming, clean appends, and direct Polars/Pandas reads.">
+                            Lưu trữ Newline Delimited JSON, tối ưu cho xử lý stream, append liên tục và đọc trực tiếp bằng Polars/Pandas.
                         </p>
                     </div>
 
                     <div class="feature-card">
-                        <div class="feature-icon-wrapper">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                        <div class="feature-header">
+                            <div class="feature-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                            </div>
+                            <h3 data-vi="Bộ công cụ Go & Python" data-en="Go & Python Tooling">Bộ công cụ Go & Python</h3>
                         </div>
-                        <h3 data-vi="Giao diện CLI Tiện lợi" data-en="Convenient CLI Tools">Giao diện CLI Tiện lợi</h3>
-                        <p data-vi="Cung cấp sẵn các lệnh CLI vietlott-crawl và vietlott-missing để dễ dàng cào dữ liệu mới hoặc bù đắp các kỳ thiếu." data-en="Built-in CLI commands vietlott-crawl and vietlott-missing to easily fetch data or backfill gaps.">
-                            Cung cấp sẵn các lệnh CLI vietlott-crawl và vietlott-missing để dễ dàng cào dữ liệu mới hoặc bù đắp các kỳ thiếu.
+                        <p data-vi="Binary Go tốc độ cao cho thu thập & đồng bộ dữ liệu, kèm gói Python PyPI sẵn sàng cho phân tích." data-en="High-speed Go binary for syncing and rendering, paired with the PyPI Python package for analysis.">
+                            Binary Go tốc độ cao cho thu thập & đồng bộ dữ liệu, kèm gói Python PyPI sẵn sàng cho phân tích.
                         </p>
                     </div>
                 </div>
@@ -1201,86 +1288,90 @@
 
             <!-- Installation & CLI Section -->
             <section class="section" id="cli">
-                <div class="section-header">
-                    <span class="section-eyebrow" data-vi="Hướng dẫn Sử dụng" data-en="Usage Guide">Hướng dẫn Sử dụng</span>
-                    <h2 class="section-title" data-vi="Cài đặt & Giao diện Dòng lệnh (Go & Python)" data-en="Installation & CLI Guide (Go & Python)">Cài đặt & Giao diện Dòng lệnh (Go & Python)</h2>
-                    <p class="section-description" data-vi="Bộ cào Go tốc độ cao (khuyến nghị) hoặc gói Python PyPI cho phân tích dữ liệu" data-en="Recommended high-performance Go crawler or PyPI Python package for data analysis">Bộ cào Go tốc độ cao (khuyến nghị) hoặc gói Python PyPI cho phân tích dữ liệu</p>
+                <div class="section-header-row">
+                    <div class="section-header">
+                        <span class="section-eyebrow" data-vi="Hướng dẫn Sử dụng" data-en="Usage Guide">Hướng dẫn Sử dụng</span>
+                        <h2 class="section-title" data-vi="Cài đặt & Giao diện Dòng lệnh (Go & Python)" data-en="Installation & CLI Guide (Go & Python)">Cài đặt & Giao diện Dòng lệnh (Go & Python)</h2>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <a href="data-schema/" class="btn btn-secondary btn-sm">
+                            <span data-vi="Cấu trúc Dữ liệu (Schema) →" data-en="Data Schema →">Cấu trúc Dữ liệu (Schema) →</span>
+                        </a>
+                        <a href="python-examples/" class="btn btn-secondary btn-sm">
+                            <span data-vi="Ví dụ Python / Polars →" data-en="Python / Polars Examples →">Ví dụ Python / Polars →</span>
+                        </a>
+                    </div>
                 </div>
 
                 <div class="card">
-                    <h3 data-vi="1. Bộ thu thập Go (Khuyến nghị cho thu thập dữ liệu)" data-en="1. Go Crawler (Recommended for Data Collection)" style="margin-bottom: 0.5rem;">1. Bộ thu thập Go (Khuyến nghị cho thu thập dữ liệu)</h3>
-                    <p data-vi="Bộ cào Go chính thức (Go 1.27+) chạy nhanh hơn ~1.7× và tiêu tốn <2MB RAM. Do Vietlott chặn IP nước ngoài, hãy chạy từ IP tại Việt Nam:" data-en="The production Go crawler (Go 1.27+) runs ~1.7× faster with <2MB RAM. Because Vietlott geo-blocks foreign IPs, run from a Vietnam IP:">Bộ cào Go chính thức (Go 1.27+) chạy nhanh hơn ~1.7× và tiêu tốn <2MB RAM. Do Vietlott chặn IP nước ngoài, hãy chạy từ IP tại Việt Nam:</p>
+                    <div class="cli-grid">
+                        <div class="cli-pane">
+                            <h3 data-vi="1. Bộ cào Go (Khuyến nghị)" data-en="1. Go Crawler (Recommended)" style="margin-bottom: 0.35rem;">1. Bộ cào Go (Khuyến nghị)</h3>
+                            <p style="font-size: 0.84rem;" data-vi="Go 1.27+ (~1.7× nhanh hơn, <2MB RAM). Chạy từ IP tại Việt Nam:" data-en="Go 1.27+ (~1.7× faster, <2MB RAM). Run from a Vietnam IP:">Go 1.27+ (~1.7× nhanh hơn, &lt;2MB RAM). Chạy từ IP tại Việt Nam:</p>
 
-                    <div class="code-card">
-                        <div class="code-card-header">
-                            <div class="code-dots">
-                                <span class="code-dot dot-red"></span>
-                                <span class="code-dot dot-yellow"></span>
-                                <span class="code-dot dot-green"></span>
-                            </div>
-                            <span class="code-card-title">bash (Go CLI)</span>
-                            <button class="copy-btn" onclick="copyCode(this, 'code-go-cli')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                <span>Copy</span>
-                            </button>
-                        </div>
-                        <pre class="code-block"><code id="code-go-cli"><span class="code-comment"># Biên dịch binary bộ cào Go</span>
+                            <div class="code-card">
+                                <div class="code-card-header">
+                                    <div class="code-dots">
+                                        <span class="code-dot dot-red"></span>
+                                        <span class="code-dot dot-yellow"></span>
+                                        <span class="code-dot dot-green"></span>
+                                    </div>
+                                    <span class="code-card-title">bash (Go CLI)</span>
+                                    <button class="copy-btn" onclick="copyCode(this, 'code-go-cli')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <pre class="code-block"><code id="code-go-cli"><span class="code-comment"># Biên dịch & kiểm tra trạng thái</span>
 <span class="code-prompt">$</span><span class="code-cmd">make build-crawler</span>
-
-<span class="code-comment"># Kiểm tra trạng thái dữ liệu hiện có so với kỳ quay mới nhất</span>
 <span class="code-prompt">$</span><span class="code-cmd">./bin/vietlott-crawler status</span>
 
-<span class="code-comment"># Đồng bộ toàn bộ sản phẩm & bù đắp các kỳ bị thiếu</span>
+<span class="code-comment"># Đồng bộ toàn bộ & cập nhật README/Docs</span>
 <span class="code-prompt">$</span><span class="code-cmd">./bin/vietlott-crawler sync --all</span>
-
-<span class="code-comment"># Cập nhật README và trang tài liệu HTML</span>
-<span class="code-prompt">$</span><span class="code-cmd">./bin/vietlott-crawler render-readme && ./bin/vietlott-crawler render-docs</span></code></pre>
-                    </div>
-
-                    <h3 data-vi="2. Gói Python PyPI (Tích hợp Python & CLI Legacy)" data-en="2. Python PyPI Package (Python Integration & Legacy CLI)" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">2. Gói Python PyPI (Tích hợp Python & CLI Legacy)</h3>
-                    <p data-vi="Gói Python vietlott-data vẫn được duy trì trên PyPI để tích hợp vào quy trình phân tích dữ liệu (lưu ý: bộ cào CLI Python đang ở trạng thái legacy/deprecated, khuyến nghị dùng bộ cào Go ở trên):" data-en="The vietlott-data Python package remains available on PyPI for Python integration (note: the Python CLI crawler is legacy/deprecated in favor of the Go crawler above):">Gói Python vietlott-data vẫn được duy trì trên PyPI để tích hợp vào quy trình phân tích dữ liệu (lưu ý: bộ cào CLI Python đang ở trạng thái legacy/deprecated, khuyến nghị dùng bộ cào Go ở trên):</p>
-
-                    <div class="code-card">
-                        <div class="code-card-header">
-                            <div class="code-dots">
-                                <span class="code-dot dot-red"></span>
-                                <span class="code-dot dot-yellow"></span>
-                                <span class="code-dot dot-green"></span>
+<span class="code-prompt">$</span><span class="code-cmd">./bin/vietlott-crawler render-readme</span>
+<span class="code-prompt">$</span><span class="code-cmd">./bin/vietlott-crawler render-docs</span></code></pre>
                             </div>
-                            <span class="code-card-title">bash (Python CLI)</span>
-                            <button class="copy-btn" onclick="copyCode(this, 'code-install')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                <span>Copy</span>
-                            </button>
                         </div>
-                        <pre class="code-block"><code id="code-install"><span class="code-comment"># Cài đặt gói Python qua uv hoặc pip</span>
+
+                        <div class="cli-pane">
+                            <h3 data-vi="2. Gói Python PyPI (Legacy CLI)" data-en="2. Python PyPI Package (Legacy CLI)" style="margin-bottom: 0.35rem;">2. Gói Python PyPI (Legacy CLI)</h3>
+                            <p style="font-size: 0.84rem;" data-vi="Dùng cho phân tích dữ liệu Python (CLI cào ở trạng thái legacy/deprecated):" data-en="Available on PyPI for Python workflows (CLI crawler is legacy/deprecated):">Dùng cho phân tích dữ liệu Python (CLI cào ở trạng thái legacy/deprecated):</p>
+
+                            <div class="code-card">
+                                <div class="code-card-header">
+                                    <div class="code-dots">
+                                        <span class="code-dot dot-red"></span>
+                                        <span class="code-dot dot-yellow"></span>
+                                        <span class="code-dot dot-green"></span>
+                                    </div>
+                                    <span class="code-card-title">bash (Python CLI)</span>
+                                    <button class="copy-btn" onclick="copyCode(this, 'code-install')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <pre class="code-block"><code id="code-install"><span class="code-comment"># Cài đặt gói Python qua uv hoặc pip</span>
 <span class="code-prompt">$</span><span class="code-cmd">uv add vietlott-data</span>
 <span class="code-prompt">$</span><span class="code-cmd">pip install vietlott-data</span>
 
 <span class="code-comment"># Lệnh CLI Python (legacy)</span>
 <span class="code-prompt">$</span><span class="code-cmd">vietlott-crawl power_655</span>
 <span class="code-prompt">$</span><span class="code-cmd">vietlott-missing power_655</span></code></pre>
-                    </div>
-
-                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
-                        <a href="data-schema/" class="btn btn-secondary btn-sm">
-                            <span data-vi="Xem Cấu trúc Dữ liệu (Schema) →" data-en="View Data Schema Reference →">Xem Cấu trúc Dữ liệu (Schema) →</span>
-                        </a>
-                        <a href="python-examples/" class="btn btn-secondary btn-sm">
-                            <span data-vi="Ví dụ Phân tích bằng Python / Polars →" data-en="Python / Polars Examples →">Ví dụ Phân tích bằng Python / Polars →</span>
-                        </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Data Download & FAQ (GEO) -->
+            <!-- Data Download Table -->
             <section class="section" id="download">
-                <div class="card">
-                    <div class="section-header" style="margin-bottom: 0.75rem;">
-                        <h2 class="section-title" data-vi="Tải Dữ liệu Kết quả Xổ số Vietlott (NDJSON)" data-en="Download Vietlott Results Data (NDJSON)">Tải Dữ liệu Kết quả Xổ số Vietlott (NDJSON)</h2>
-                    </div>
-                    <p data-vi="Mỗi dòng là một kỳ quay dạng JSON (NDJSON). Miễn phí, giấy phép MIT, cập nhật hàng ngày. Xem chi tiết từng trường tại trang Cấu trúc Dữ liệu." data-en="One JSON object per draw (NDJSON). Free, MIT licensed, updated daily. See full field definitions on the Data Schema page.">Mỗi dòng là một kỳ quay dạng JSON (NDJSON). Miễn phí, giấy phép MIT, cập nhật hàng ngày. Xem chi tiết từng trường tại trang Cấu trúc Dữ liệu.</p>
-                    <div class="stats-table"><table>
+                <div class="section-header">
+                    <span class="section-eyebrow" data-vi="Tải Dữ liệu Thô" data-en="Raw Downloads">Tải Dữ liệu Thô</span>
+                    <h2 class="section-title" data-vi="Tải Dữ liệu Kết quả Xổ số Vietlott (NDJSON)" data-en="Download Vietlott Results Data (NDJSON)">Tải Dữ liệu Kết quả Xổ số Vietlott (NDJSON)</h2>
+                    <p class="section-description" data-vi="Mỗi dòng là một kỳ quay dạng JSON (NDJSON). Miễn phí, giấy phép MIT, cập nhật hàng ngày." data-en="One JSON object per draw (NDJSON). Free, MIT licensed, updated daily.">Mỗi dòng là một kỳ quay dạng JSON (NDJSON). Miễn phí, giấy phép MIT, cập nhật hàng ngày.</p>
+                </div>
+                <div class="card card-flush">
+                    <div class="stats-table schema-table"><table>
                         <thead><tr><th>Sản phẩm / Product</th><th>Cấu trúc Kết quả / Result Schema</th><th>Trang chi tiết / Page</th><th>File NDJSON</th></tr></thead>
                         <tbody class="static-rows">
                             <tr><td><strong>Power 6/55</strong></td><td><span data-vi="Mảng 7 số nguyên: 6 số chính (1–55) + 1 số đặc biệt ở vị trí cuối" data-en="Array of 7 ints: 6 main numbers (1–55) + 1 bonus number (last element)">Mảng 7 số nguyên: 6 số chính (1–55) + 1 số đặc biệt ở vị trí cuối</span></td><td><a href="power-6-55/">/power-6-55/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl" rel="noreferrer">power655.jsonl</a></td></tr>
@@ -1295,33 +1386,13 @@
                 </div>
             </section>
 
-            <!-- Citation & Attribution Section -->
-            <section class="section" id="citation">
-                <div class="card">
-                    <div class="section-header" style="margin-bottom: 0.75rem;">
-                        <h2 class="section-title" data-vi="Trích dẫn & Giấy phép Bộ dữ liệu" data-en="Dataset Citation & Attribution">Trích dẫn & Giấy phép Bộ dữ liệu</h2>
-                    </div>
-                    <p data-vi="Bộ dữ liệu được phát hành theo giấy phép mở MIT. Nếu bạn sử dụng dữ liệu này trong nghiên cứu, bài viết hoặc ứng dụng, vui lòng trích dẫn như sau:" data-en="This dataset is published under the MIT License. If you use this dataset in research, articles, or applications, please cite it as follows:">Bộ dữ liệu được phát hành theo giấy phép mở MIT. Nếu bạn sử dụng dữ liệu này trong nghiên cứu, bài viết hoặc ứng dụng, vui lòng trích dẫn như sau:</p>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header">
-                            <span class="code-card-title">BibTeX / Attribution</span>
+            <!-- FAQ & Citation Side-by-Side -->
+            <section class="section">
+                <div class="info-split-grid">
+                    <div class="card" id="faq">
+                        <div class="section-header" style="margin-bottom: 0.6rem;">
+                            <h2 class="section-title" data-vi="Câu hỏi Thường gặp (FAQ)" data-en="Frequently Asked Questions">Câu hỏi Thường gặp (FAQ)</h2>
                         </div>
-                        <pre class="code-block"><code>@misc{vietlott_data,
-  author       = {Viet Vu Danh},
-  title        = {Vietlott Data: Open Historical Vietnamese Lottery Dataset (NDJSON)},
-  year         = {2026},
-  url          = {https://github.com/vietvudanh/vietlott-data},
-  note         = {MIT License. Source data from vietlott.vn, updated daily.}
-}</code></pre>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section" id="faq">
-                <div class="card">
-                    <div class="section-header" style="margin-bottom: 0.75rem;">
-                        <h2 class="section-title" data-vi="Câu hỏi Thường gặp về Dữ liệu Vietlott" data-en="Vietlott Data FAQ">Câu hỏi Thường gặp về Dữ liệu Vietlott</h2>
-                    </div>
                         <details class="faq-item">
                             <summary data-vi="Tải dữ liệu kết quả xổ số Vietlott đầy đủ ở đâu?" data-en="Where can I download Vietlott historical lottery results?">Tải dữ liệu kết quả xổ số Vietlott đầy đủ ở đâu?</summary>
                             <p data-vi="Toàn bộ lịch sử kết quả Vietlott (Power 6/55, Mega 6/45, Power 5/35, Keno, Max 3D, Max 3D Pro, Bingo18) được công khai miễn phí dạng NDJSON tại thư mục data/ của kho mã nguồn github.com/vietvudanh/vietlott-data và cập nhật hàng ngày." data-en="The vietlott-data project (github.com/vietvudanh/vietlott-data) publishes the full draw history of every Vietlott product as free NDJSON files, updated daily, under the MIT license.">Toàn bộ lịch sử kết quả Vietlott (Power 6/55, Mega 6/45, Power 5/35, Keno, Max 3D, Max 3D Pro, Bingo18) được công khai miễn phí dạng NDJSON tại thư mục data/ của kho mã nguồn github.com/vietvudanh/vietlott-data và cập nhật hàng ngày.</p>
@@ -1342,6 +1413,30 @@
                             <summary data-vi="Cách dùng dữ liệu Vietlott trong Python?" data-en="How do I use the Vietlott data in Python?">Cách dùng dữ liệu Vietlott trong Python?</summary>
                             <p data-vi="Cài bằng `uv pip install vietlott-data` hoặc đọc trực tiếp bằng polars: `pl.read_ndjson('data/power655.jsonl')`. Lệnh `vietlott-crawl <sản phẩm>` thu thập các kỳ quay mới nhất." data-en="Install with `uv pip install vietlott-data` or read a file directly with polars: `pl.read_ndjson('data/power655.jsonl')`. The CLI `vietlott-crawl <product>` fetches the latest draws.">Cài bằng `uv pip install vietlott-data` hoặc đọc trực tiếp bằng polars: `pl.read_ndjson('data/power655.jsonl')`. Lệnh `vietlott-crawl <sản phẩm>` thu thập các kỳ quay mới nhất.</p>
                         </details>
+                    </div>
+
+                    <div class="card" id="citation">
+                        <div class="section-header" style="margin-bottom: 0.5rem;">
+                            <h2 class="section-title" data-vi="Trích dẫn & Giấy phép" data-en="Citation & License">Trích dẫn & Giấy phép</h2>
+                        </div>
+                        <p style="font-size: 0.84rem;" data-vi="Phát hành theo giấy phép MIT. Vui lòng trích dẫn nếu dùng trong nghiên cứu hoặc ứng dụng:" data-en="Published under MIT License. Please cite when used in research or applications:">Phát hành theo giấy phép MIT. Vui lòng trích dẫn nếu dùng trong nghiên cứu hoặc ứng dụng:</p>
+                        <div class="code-card">
+                            <div class="code-card-header">
+                                <span class="code-card-title">BibTeX</span>
+                                <button class="copy-btn" onclick="copyCode(this, 'code-bibtex')">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <pre class="code-block code-wrap"><code id="code-bibtex">@misc{vietlott_data,
+  author = {Viet Vu Danh},
+  title  = {Vietlott Data: Open Vietnamese Lottery Dataset},
+  year   = {2026},
+  url    = {https://github.com/vietvudanh/vietlott-data},
+  note   = {MIT License. Source: vietlott.vn, updated daily.}
+}</code></pre>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -1364,7 +1459,7 @@
             </section>
         </main>
 
-        <!-- Minimalist Astryx Footer -->
+        <!-- Minimalist Footer -->
         <footer class="footer">
             <div class="container footer-content">
                 <div>
@@ -1378,14 +1473,11 @@
                     <a href="https://github.com/vietvudanh/vietlott-data" target="_blank" rel="noreferrer">GitHub</a>
                     <a href="https://open.substack.com/pub/vietvudanh/p/minh-a-tao-repo-vietlott-data-the" target="_blank" rel="noreferrer">Blog</a>
                     <a href="https://vietlott.vn" target="_blank" rel="noreferrer">vietlott.vn</a>
-                    <span class="footer-badge">
-                        Inspired by <strong style="margin-left: 2px;">Astryx</strong>
-                    </span>
                 </div>
             </div>
         </footer>
 
-        <!-- Scripts: Language, Theme Toggle, Copy Code -->
+        <!-- Scripts: Language, Theme Toggle, Copy Code, Matrix Sort -->
         <script>
             // -------------------------------------------------------------
             // Theme Management (Light / Dark)
@@ -1464,6 +1556,31 @@
                         switchLanguage(lang);
                     });
                 });
+
+                document.querySelectorAll(".matrix-sort-btn").forEach((sortBtn) => {
+                    sortBtn.addEventListener("click", function () {
+                        const mode = this.getAttribute("data-sort");
+                        const card = this.closest(".analysis-card");
+                        if (!card) return;
+                        const matrix = card.querySelector(".number-matrix");
+                        if (!matrix) return;
+                        card.querySelectorAll(".matrix-sort-btn").forEach((b) => {
+                            b.classList.toggle("active", b === sortBtn);
+                        });
+                        const tiles = Array.from(matrix.querySelectorAll(".num-tile"));
+                        tiles.sort((a, b) => {
+                            const na = parseInt(a.getAttribute("data-num"), 10);
+                            const nb = parseInt(b.getAttribute("data-num"), 10);
+                            if (mode === "days") {
+                                const da = parseInt(a.getAttribute("data-days"), 10);
+                                const db = parseInt(b.getAttribute("data-days"), 10);
+                                return db !== da ? db - da : na - nb;
+                            }
+                            return na - nb;
+                        });
+                        tiles.forEach((t) => matrix.appendChild(t));
+                    });
+                });
             });
 
             // -------------------------------------------------------------
@@ -1475,7 +1592,7 @@
 
                 const textToCopy = codeEl.innerText
                     .split("\n")
-                    .map(line => line.replace(/^\$\s*/, "")) // remove leading prompt
+                    .map(line => line.replace(/^\$\s*/, ""))
                     .join("\n");
 
                 navigator.clipboard.writeText(textToCopy).then(() => {

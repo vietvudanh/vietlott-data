@@ -63,10 +63,7 @@
         </header>
         <main class="container">
             <section class="hero-section">
-                <div class="hero-pill">
-                    <span class="status-dot"></span>
-                    <span>Dataset &amp; Historical Statistics</span>
-                </div>
+                <span class="hero-eyebrow">Dataset &amp; Historical Statistics</span>
                 <h1 class="hero-title">Keno — High-Frequency Historical Dataset (NDJSON)</h1>
                 <p class="hero-subtitle">Complete Vietlott Keno high-frequency draw dataset (20 winning numbers from 1–80 every 10 minutes), updated daily.</p>
                 <div class="badges">
@@ -79,30 +76,49 @@
                     <a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/keno.jsonl" class="btn btn-primary" target="_blank" rel="noreferrer">
                         <span>Download keno.jsonl (Raw NDJSON)</span>
                     </a>
-                    <a href="https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-keno" class="btn btn-secondary" target="_blank" rel="noreferrer">
+                    <a href="https://vietlott.vn/vi/san-pham/keno/ket-qua.html" class="btn btn-secondary" target="_blank" rel="noreferrer">
                         <span>Official Vietlott Page</span>
                     </a>
                 </div>
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Dataset Overview &amp; Record Schema</h2>
-                    <p style="margin-bottom: 0.75rem;"><strong>Draw Schedule:</strong> Daily every 10 minutes (06:00–21:50 ICT, up to 96 draws/day)</p>
-                    <p style="margin-bottom: 0.75rem;"><strong>Result Schema:</strong> <code>result</code> is an array of <strong>20 integers</strong> drawn from 1 to 80. Each record also includes <code>big_small</code> (Chẵn/Lẻ/Hòa parity or Big/Small summary as labeled on Vietlott) and <code>odd_even</code>, and <code>id</code> is prefixed with <code>#</code> (e.g., <code>#0301098</code>).</p>
-                    <p style="margin-bottom: 1rem;"><strong>Technical Notes:</strong> Because Keno draws every 10 minutes, <code>data/keno.jsonl</code> is the largest file (~14 MB, 90,000+ records). Use streaming or columnar readers like <code>polars.scan_ndjson('data/keno.jsonl')</code> rather than loading the entire file into a list of dicts.</p>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header">
-                            <span class="code-card-title">Latest Sample Record (data/keno.jsonl)</span>
+                <div class="two-col-grid">
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.65rem;">Dataset Overview &amp; Schema</h2>
+                        <p style="margin-bottom: 0.5rem; font-size: 0.88rem;"><strong>Draw Schedule:</strong> Daily every 10 minutes (06:00–21:50 ICT, up to 96 draws/day)</p>
+                        <p style="margin-bottom: 0.5rem; font-size: 0.88rem;"><strong>Result Schema:</strong> <code>result</code> is an array of <strong>20 integers</strong> drawn from 1 to 80. Each record also includes <code>big_small</code> (Chẵn/Lẻ/Hòa parity or Big/Small summary as labeled on Vietlott) and <code>odd_even</code>, and <code>id</code> is prefixed with <code>#</code> (e.g., <code>#0301098</code>).</p>
+                        <p style="margin-bottom: 0.75rem; font-size: 0.88rem;"><strong>Technical Notes:</strong> Because Keno draws every 10 minutes, <code>data/keno.jsonl</code> is the largest file (~14 MB, 90,000+ records). Use streaming or columnar readers like <code>polars.scan_ndjson('data/keno.jsonl')</code> rather than loading the entire file into a list of dicts.</p>
+                        <div class="code-card">
+                            <div class="code-card-header">
+                                <span class="code-card-title">Latest Sample Record (data/keno.jsonl)</span>
+                            </div>
+                            <pre class="code-block code-wrap"><code>{&#34;date&#34;:&#34;2026-12-26&#34;,&#34;id&#34;:&#34;#0307971&#34;,&#34;result&#34;:[1,9,10,11,14,15,20,21,25,39,41,45,46,52,53,54,65,70,75,78],&#34;big_small&#34;:&#34;Lẻ (12)&#34;,&#34;odd_even&#34;:&#34;Hòa&#34;}</code></pre>
                         </div>
-                        <pre class="code-block"><code>{&#34;date&#34;:&#34;2026-12-26&#34;,&#34;id&#34;:&#34;#0307971&#34;,&#34;result&#34;:[1,9,10,11,14,15,20,21,25,39,41,45,46,52,53,54,65,70,75,78],&#34;big_small&#34;:&#34;Lẻ (12)&#34;,&#34;odd_even&#34;:&#34;Hòa&#34;}</code></pre>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.65rem;">Load in Python (Polars)</h2>
+                        <p style="margin-bottom: 0.75rem; font-size: 0.88rem;">Stream or read the raw NDJSON file directly from GitHub with zero authentication:</p>
+                        <div class="code-card">
+                            <div class="code-card-header">
+                                <span class="code-card-title">python</span>
+                            </div>
+                            <pre class="code-block"><code>import polars as pl
+
+url = "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/keno.jsonl"
+df = pl.read_ndjson(url)
+print(df.head(5))</code></pre>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 1rem;">Recent 10 Draws</h2>
+                <div class="card card-flush">
+                    <div style="padding: 1rem 1.25rem 0.65rem;">
+                        <h2 class="section-title">Recent 10 Draws</h2>
+                    </div>
                     <div class="stats-table">
                         <table>
                             <thead>
@@ -171,24 +187,8 @@
 
             <section class="section">
                 <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Load in Python (Polars &amp; Pandas)</h2>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header">
-                            <span class="code-card-title">python</span>
-                        </div>
-                        <pre class="code-block"><code>import polars as pl
-
-url = "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/keno.jsonl"
-df = pl.read_ndjson(url)
-print(df.head(5))</code></pre>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Explore Related Datasets &amp; Guides</h2>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+                    <h2 class="section-title" style="margin-bottom: 0.65rem;">Explore Related Datasets &amp; Guides</h2>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
                         <a href="../power-6-55/" class="btn btn-secondary btn-sm">Power 6/55</a>
                         <a href="../mega-6-45/" class="btn btn-secondary btn-sm">Mega 6/45</a>
                         <a href="../power-5-35/" class="btn btn-secondary btn-sm">Power 5/35</a>
@@ -244,6 +244,30 @@ print(df.head(5))</code></pre>
                     setTheme(current === "dark" ? "light" : "dark");
                 });
             }
+            document.querySelectorAll(".matrix-sort-btn").forEach(function (sortBtn) {
+                sortBtn.addEventListener("click", function () {
+                    const mode = this.getAttribute("data-sort");
+                    const card = this.closest(".analysis-card");
+                    if (!card) return;
+                    const matrix = card.querySelector(".number-matrix");
+                    if (!matrix) return;
+                    card.querySelectorAll(".matrix-sort-btn").forEach(function (b) {
+                        b.classList.toggle("active", b === sortBtn);
+                    });
+                    const tiles = Array.from(matrix.querySelectorAll(".num-tile"));
+                    tiles.sort(function (a, b) {
+                        const na = parseInt(a.getAttribute("data-num"), 10);
+                        const nb = parseInt(b.getAttribute("data-num"), 10);
+                        if (mode === "days") {
+                            const da = parseInt(a.getAttribute("data-days"), 10);
+                            const db = parseInt(b.getAttribute("data-days"), 10);
+                            return db !== da ? db - da : na - nb;
+                        }
+                        return na - nb;
+                    });
+                    tiles.forEach(function (t) { matrix.appendChild(t); });
+                });
+            });
         </script>
     </body>
 </html>

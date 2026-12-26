@@ -63,21 +63,19 @@
         </header>
         <main class="container">
             <section class="hero-section">
-                <div class="hero-pill">
-                    <span class="status-dot"></span>
-                    <span>Developer Guide</span>
-                </div>
+                <span class="hero-eyebrow">Developer Guide</span>
                 <h1 class="hero-title">Python, Polars &amp; Pandas Examples</h1>
                 <p class="hero-subtitle">Practical recipes for loading Vietlott NDJSON files, separating main vs. bonus numbers, streaming large Keno datasets, and detecting missing draw IDs.</p>
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">1. Load Power 6/55 &amp; Separate Main vs. Bonus Numbers (Polars)</h2>
-                    <p style="margin-bottom: 0.75rem;">In Power 6/55, <code>result</code> has 7 elements (6 main numbers + 1 bonus number). In Mega 6/45, all 6 elements are main numbers.</p>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header"><span class="code-card-title">python (polars)</span></div>
-                        <pre class="code-block"><code>import polars as pl
+                <div class="two-col-grid">
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.5rem;">1. Power 6/55 Main vs. Bonus (Polars)</h2>
+                        <p style="margin-bottom: 0.65rem; font-size: 0.86rem;">In Power 6/55, <code>result</code> has 7 elements (6 main + 1 bonus). In Mega 6/45, all 6 are main numbers.</p>
+                        <div class="code-card">
+                            <div class="code-card-header"><span class="code-card-title">python (polars)</span></div>
+                            <pre class="code-block"><code>import polars as pl
 
 df = pl.read_ndjson("https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl")
 df = df.with_columns([
@@ -86,7 +84,6 @@ df = df.with_columns([
     pl.col("result").list.get(6).alias("bonus_number"),
 ])
 
-# Main number frequency (excluding the 7th bonus ball)
 main_freq = (
     df.explode("main_numbers")
     .group_by("main_numbers")
@@ -94,17 +91,15 @@ main_freq = (
     .sort("len", descending=True)
 )
 print(main_freq.head(10))</code></pre>
+                        </div>
                     </div>
-                </div>
-            </section>
 
-            <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">2. Stream High-Volume Keno Data Without Memory Spikes</h2>
-                    <p style="margin-bottom: 0.75rem;">Keno has over 90,000 draws. Use Polars lazy scanning (<code>pl.scan_ndjson</code>) or DuckDB to filter and aggregate in streaming fashion:</p>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header"><span class="code-card-title">python (polars lazy scan)</span></div>
-                        <pre class="code-block"><code>import polars as pl
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.5rem;">2. Stream Keno Without Memory Spikes</h2>
+                        <p style="margin-bottom: 0.65rem; font-size: 0.86rem;">Keno has over 90,000 draws. Use Polars lazy scanning (<code>pl.scan_ndjson</code>) to filter and aggregate lazily:</p>
+                        <div class="code-card">
+                            <div class="code-card-header"><span class="code-card-title">python (polars lazy scan)</span></div>
+                            <pre class="code-block"><code>import polars as pl
 
 keno_lazy = pl.scan_ndjson("data/keno.jsonl")
 recent_freq = (
@@ -117,16 +112,14 @@ recent_freq = (
     .collect()
 )
 print(recent_freq.head(10))</code></pre>
+                        </div>
                     </div>
-                </div>
-            </section>
 
-            <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">3. Analyze Mega 6/45 with Pandas</h2>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header"><span class="code-card-title">python (pandas)</span></div>
-                        <pre class="code-block"><code>import pandas as pd
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.5rem;">3. Analyze Mega 6/45 with Pandas</h2>
+                        <div class="code-card">
+                            <div class="code-card-header"><span class="code-card-title">python (pandas)</span></div>
+                            <pre class="code-block"><code>import pandas as pd
 
 url = "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl"
 df = pd.read_json(url, lines=True)
@@ -135,22 +128,21 @@ df["date"] = pd.to_datetime(df["date"])
 # Mega 6/45 has 6 main numbers and no bonus number
 freq = df.explode("result")["result"].value_counts()
 print(freq.head(10))</code></pre>
+                        </div>
                     </div>
-                </div>
-            </section>
 
-            <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">4. Detect Missing Draw IDs</h2>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header"><span class="code-card-title">python</span></div>
-                        <pre class="code-block"><code>import polars as pl
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.5rem;">4. Detect Missing Draw IDs</h2>
+                        <div class="code-card">
+                            <div class="code-card-header"><span class="code-card-title">python</span></div>
+                            <pre class="code-block"><code>import polars as pl
 
 df = pl.read_ndjson("data/power655.jsonl")
 ids = set(df["id"].str.strip_chars("#").cast(pl.Int64).to_list())
 expected = set(range(min(ids), max(ids) + 1))
 missing = sorted(expected - ids)
 print(f"Missing draws: {missing}")</code></pre>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -188,6 +180,30 @@ print(f"Missing draws: {missing}")</code></pre>
                     setTheme(current === "dark" ? "light" : "dark");
                 });
             }
+            document.querySelectorAll(".matrix-sort-btn").forEach(function (sortBtn) {
+                sortBtn.addEventListener("click", function () {
+                    const mode = this.getAttribute("data-sort");
+                    const card = this.closest(".analysis-card");
+                    if (!card) return;
+                    const matrix = card.querySelector(".number-matrix");
+                    if (!matrix) return;
+                    card.querySelectorAll(".matrix-sort-btn").forEach(function (b) {
+                        b.classList.toggle("active", b === sortBtn);
+                    });
+                    const tiles = Array.from(matrix.querySelectorAll(".num-tile"));
+                    tiles.sort(function (a, b) {
+                        const na = parseInt(a.getAttribute("data-num"), 10);
+                        const nb = parseInt(b.getAttribute("data-num"), 10);
+                        if (mode === "days") {
+                            const da = parseInt(a.getAttribute("data-days"), 10);
+                            const db = parseInt(b.getAttribute("data-days"), 10);
+                            return db !== da ? db - da : na - nb;
+                        }
+                        return na - nb;
+                    });
+                    tiles.forEach(function (t) { matrix.appendChild(t); });
+                });
+            });
         </script>
     </body>
 </html>

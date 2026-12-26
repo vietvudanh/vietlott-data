@@ -66,10 +66,7 @@
         </header>
         <main class="container">
             <section class="hero-section">
-                <div class="hero-pill">
-                    <span class="status-dot"></span>
-                    <span>Open Vietnamese Lottery Data Platform</span>
-                </div>
+                <span class="hero-eyebrow">Open Vietnamese Lottery Data Platform</span>
                 <h1 class="hero-title">Vietlott Historical Lottery Dataset</h1>
                 <p class="hero-subtitle">Free, daily-updated NDJSON datasets and statistical analysis for all seven official Vietlott games: Power 6/55, Mega 6/45, Power 5/35, Keno, Max 3D, Max 3D Pro, and Bingo18.</p>
                 <div class="badges">
@@ -92,7 +89,7 @@
                     <h2 class="section-title">All 7 Vietlott Lottery Datasets</h2>
                     <p class="section-description">Automatically synchronized with the repository NDJSON files in <code>data/*.jsonl</code></p>
                 </div>
-                <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="card card-flush">
                     <div class="stats-table">
                         <table>
                             <thead>
@@ -165,105 +162,440 @@
                     <span class="section-eyebrow">Individual Product Pages</span>
                     <h2 class="section-title">Dedicated Dataset Pages &amp; Raw Downloads</h2>
                 </div>
-                <div class="stats-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Product</th>
-                                <th>Result Structure</th>
-                                <th>Dedicated Page</th>
-                                <th>Raw NDJSON</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><strong>Power 6/55</strong></td><td>7 ints: 6 main numbers (1–55) + 1 bonus number (7th element)</td><td><a href="../power-6-55/">/power-6-55/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl">power655.jsonl</a></td></tr>
-                            <tr><td><strong>Mega 6/45</strong></td><td>6 ints: 6 winning numbers (1–45), <strong>no bonus number</strong></td><td><a href="../mega-6-45/">/mega-6-45/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl">power645.jsonl</a></td></tr>
-                            <tr><td><strong>Power 5/35</strong></td><td>6 ints: 5 main numbers (1–35) + 1 special number (6th element)</td><td><a href="../power-5-35/">/power-5-35/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power535.jsonl">power535.jsonl</a></td></tr>
-                            <tr><td><strong>Keno</strong></td><td>20 ints (1–80), plus <code>big_small</code> and <code>odd_even</code></td><td><a href="../keno/">/keno/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/keno.jsonl">keno.jsonl</a></td></tr>
-                            <tr><td><strong>Max 3D</strong></td><td>JSON object mapping 4 prize tiers to 20 3-digit strings</td><td><a href="../max-3d/">/max-3d/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d.jsonl">3d.jsonl</a></td></tr>
-                            <tr><td><strong>Max 3D Pro</strong></td><td>JSON object mapping 4 prize tiers to 20 3-digit strings</td><td><a href="../max-3d-pro/">/max-3d-pro/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl">3d_pro.jsonl</a></td></tr>
-                            <tr><td><strong>Bingo18</strong></td><td>3 ints (1–6), plus <code>total</code> (3–18) and <code>large_small</code></td><td><a href="../bingo18/">/bingo18/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl">bingo18.jsonl</a></td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section class="section" id="analysis">
-                <div class="section-header">
-                    <span class="section-eyebrow">Statistical Analysis</span>
-                    <h2 class="section-title">Power 6/55 — Top 10 Numbers by Days Since Last Appearance</h2>
-                </div>
-                <div class="card">
-                    <div class="stats-table">
+                <div class="card card-flush">
+                    <div class="stats-table schema-table">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Number</th>
-                                    <th>Last Appearance</th>
-                                    <th>Days Since</th>
+                                    <th>Product</th>
+                                    <th>Result Structure</th>
+                                    <th>Dedicated Page</th>
+                                    <th>Raw NDJSON</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td><strong>22</strong></td>
-                                    <td>2026-11-03</td>
-                                    <td>53</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>31</strong></td>
-                                    <td>2026-11-03</td>
-                                    <td>53</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>26</strong></td>
-                                    <td>2026-11-07</td>
-                                    <td>49</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>1</strong></td>
-                                    <td>2026-11-10</td>
-                                    <td>46</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>33</strong></td>
-                                    <td>2026-11-12</td>
-                                    <td>44</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>35</strong></td>
-                                    <td>2026-11-12</td>
-                                    <td>44</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>48</strong></td>
-                                    <td>2026-11-12</td>
-                                    <td>44</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>47</strong></td>
-                                    <td>2026-11-14</td>
-                                    <td>42</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>36</strong></td>
-                                    <td>2026-11-24</td>
-                                    <td>32</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>32</strong></td>
-                                    <td>2026-11-26</td>
-                                    <td>30</td>
-                                </tr>
+                                <tr><td><strong>Power 6/55</strong></td><td>7 ints: 6 main numbers (1–55) + 1 bonus number (7th element)</td><td><a href="../power-6-55/">/power-6-55/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl">power655.jsonl</a></td></tr>
+                                <tr><td><strong>Mega 6/45</strong></td><td>6 ints: 6 winning numbers (1–45), <strong>no bonus number</strong></td><td><a href="../mega-6-45/">/mega-6-45/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl">power645.jsonl</a></td></tr>
+                                <tr><td><strong>Power 5/35</strong></td><td>6 ints: 5 main numbers (1–35) + 1 special number (6th element)</td><td><a href="../power-5-35/">/power-5-35/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power535.jsonl">power535.jsonl</a></td></tr>
+                                <tr><td><strong>Keno</strong></td><td>20 ints (1–80), plus <code>big_small</code> and <code>odd_even</code></td><td><a href="../keno/">/keno/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/keno.jsonl">keno.jsonl</a></td></tr>
+                                <tr><td><strong>Max 3D</strong></td><td>JSON object mapping 4 prize tiers to 20 3-digit strings</td><td><a href="../max-3d/">/max-3d/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d.jsonl">3d.jsonl</a></td></tr>
+                                <tr><td><strong>Max 3D Pro</strong></td><td>JSON object mapping 4 prize tiers to 20 3-digit strings</td><td><a href="../max-3d-pro/">/max-3d-pro/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl">3d_pro.jsonl</a></td></tr>
+                                <tr><td><strong>Bingo18</strong></td><td>3 ints (1–6), plus <code>total</code> (3–18) and <code>large_small</code></td><td><a href="../bingo18/">/bingo18/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl">bingo18.jsonl</a></td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </section>
+
+            <section class="section" id="analysis">
+                <div class="section-header-row">
+                    <div class="section-header">
+                        <span class="section-eyebrow">Statistical Analysis</span>
+                        <h2 class="section-title">Power 6/55 — Days Since Last Appearance</h2>
+                    </div>
+                    <div class="heatmap-legend" aria-label="Days absent legend">
+                        <span class="legend-item"><span class="legend-swatch heat-fresh"></span>0d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-recent"></span>1–14d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-warm"></span>15–29d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-cold"></span>30+d</span>
+                    </div>
+                </div>
+                <div class="analysis-grid">
+                    <div class="card analysis-card">
+                        <div class="analysis-card-header">
+                            <h3>Top 10 Longest Absent</h3>
+                            <span class="analysis-card-meta">Max 53d</span>
+                        </div>
+                        <div class="cold-rank-list">
+                            <div class="cold-rank-item is-top3">
+                                <span class="rank-idx">01</span>
+                                <span class="ball-badge">22</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 100%"></div></div>
+                                    <span class="cold-date">2026-11-03</span>
+                                </div>
+                                <span class="cold-days-val">53d</span>
+                            </div>
+                            <div class="cold-rank-item is-top3">
+                                <span class="rank-idx">02</span>
+                                <span class="ball-badge">31</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 100%"></div></div>
+                                    <span class="cold-date">2026-11-03</span>
+                                </div>
+                                <span class="cold-days-val">53d</span>
+                            </div>
+                            <div class="cold-rank-item is-top3">
+                                <span class="rank-idx">03</span>
+                                <span class="ball-badge">26</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 92%"></div></div>
+                                    <span class="cold-date">2026-11-07</span>
+                                </div>
+                                <span class="cold-days-val">49d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">04</span>
+                                <span class="ball-badge">01</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 87%"></div></div>
+                                    <span class="cold-date">2026-11-10</span>
+                                </div>
+                                <span class="cold-days-val">46d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">05</span>
+                                <span class="ball-badge">33</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 83%"></div></div>
+                                    <span class="cold-date">2026-11-12</span>
+                                </div>
+                                <span class="cold-days-val">44d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">06</span>
+                                <span class="ball-badge">35</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 83%"></div></div>
+                                    <span class="cold-date">2026-11-12</span>
+                                </div>
+                                <span class="cold-days-val">44d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">07</span>
+                                <span class="ball-badge">48</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 83%"></div></div>
+                                    <span class="cold-date">2026-11-12</span>
+                                </div>
+                                <span class="cold-days-val">44d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">08</span>
+                                <span class="ball-badge">47</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 79%"></div></div>
+                                    <span class="cold-date">2026-11-14</span>
+                                </div>
+                                <span class="cold-days-val">42d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">09</span>
+                                <span class="ball-badge">36</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 60%"></div></div>
+                                    <span class="cold-date">2026-11-24</span>
+                                </div>
+                                <span class="cold-days-val">32d</span>
+                            </div>
+                            <div class="cold-rank-item">
+                                <span class="rank-idx">10</span>
+                                <span class="ball-badge">32</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: 57%"></div></div>
+                                    <span class="cold-date">2026-11-26</span>
+                                </div>
+                                <span class="cold-days-val">30d</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card analysis-card">
+                        <div class="analysis-card-header">
+                            <h3>All 55 Numbers Matrix (01–55)</h3>
+                            <div class="heatmap-toolbar">
+                                <div class="segmented-control" role="group" aria-label="Sort numbers">
+                                    <button type="button" class="segmented-btn matrix-sort-btn active" data-sort="num">01→55</button>
+                                    <button type="button" class="segmented-btn matrix-sort-btn" data-sort="days">Longest</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="number-matrix">
+                            <div class="num-tile heat-cold" data-num="1" data-days="46" title="#01 · 2026-11-10 · 46d">
+                                <span class="num-tile-id">01</span>
+                                <span class="num-tile-days">46d</span>
+                                <span class="num-tile-date">11-10</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="2" data-days="7" title="#02 · 2026-12-19 · 7d">
+                                <span class="num-tile-id">02</span>
+                                <span class="num-tile-days">7d</span>
+                                <span class="num-tile-date">12-19</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="3" data-days="14" title="#03 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">03</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="4" data-days="2" title="#04 · 2026-12-24 · 2d">
+                                <span class="num-tile-id">04</span>
+                                <span class="num-tile-days">2d</span>
+                                <span class="num-tile-date">12-24</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="5" data-days="4" title="#05 · 2026-12-22 · 4d">
+                                <span class="num-tile-id">05</span>
+                                <span class="num-tile-days">4d</span>
+                                <span class="num-tile-date">12-22</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="6" data-days="7" title="#06 · 2026-12-19 · 7d">
+                                <span class="num-tile-id">06</span>
+                                <span class="num-tile-days">7d</span>
+                                <span class="num-tile-date">12-19</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="7" data-days="0" title="#07 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">07</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="8" data-days="21" title="#08 · 2026-12-05 · 21d">
+                                <span class="num-tile-id">08</span>
+                                <span class="num-tile-days">21d</span>
+                                <span class="num-tile-date">12-05</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="9" data-days="7" title="#09 · 2026-12-19 · 7d">
+                                <span class="num-tile-id">09</span>
+                                <span class="num-tile-days">7d</span>
+                                <span class="num-tile-date">12-19</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="10" data-days="7" title="#10 · 2026-12-19 · 7d">
+                                <span class="num-tile-id">10</span>
+                                <span class="num-tile-days">7d</span>
+                                <span class="num-tile-date">12-19</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="11" data-days="21" title="#11 · 2026-12-05 · 21d">
+                                <span class="num-tile-id">11</span>
+                                <span class="num-tile-days">21d</span>
+                                <span class="num-tile-date">12-05</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="12" data-days="11" title="#12 · 2026-12-15 · 11d">
+                                <span class="num-tile-id">12</span>
+                                <span class="num-tile-days">11d</span>
+                                <span class="num-tile-date">12-15</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="13" data-days="25" title="#13 · 2026-12-01 · 25d">
+                                <span class="num-tile-id">13</span>
+                                <span class="num-tile-days">25d</span>
+                                <span class="num-tile-date">12-01</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="14" data-days="2" title="#14 · 2026-12-24 · 2d">
+                                <span class="num-tile-id">14</span>
+                                <span class="num-tile-days">2d</span>
+                                <span class="num-tile-date">12-24</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="15" data-days="18" title="#15 · 2026-12-08 · 18d">
+                                <span class="num-tile-id">15</span>
+                                <span class="num-tile-days">18d</span>
+                                <span class="num-tile-date">12-08</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="16" data-days="16" title="#16 · 2026-12-10 · 16d">
+                                <span class="num-tile-id">16</span>
+                                <span class="num-tile-days">16d</span>
+                                <span class="num-tile-date">12-10</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="17" data-days="14" title="#17 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">17</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="18" data-days="2" title="#18 · 2026-12-24 · 2d">
+                                <span class="num-tile-id">18</span>
+                                <span class="num-tile-days">2d</span>
+                                <span class="num-tile-date">12-24</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="19" data-days="2" title="#19 · 2026-12-24 · 2d">
+                                <span class="num-tile-id">19</span>
+                                <span class="num-tile-days">2d</span>
+                                <span class="num-tile-date">12-24</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="20" data-days="0" title="#20 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">20</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="21" data-days="0" title="#21 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">21</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="22" data-days="53" title="#22 · 2026-11-03 · 53d">
+                                <span class="num-tile-id">22</span>
+                                <span class="num-tile-days">53d</span>
+                                <span class="num-tile-date">11-03</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="23" data-days="9" title="#23 · 2026-12-17 · 9d">
+                                <span class="num-tile-id">23</span>
+                                <span class="num-tile-days">9d</span>
+                                <span class="num-tile-date">12-17</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="24" data-days="9" title="#24 · 2026-12-17 · 9d">
+                                <span class="num-tile-id">24</span>
+                                <span class="num-tile-days">9d</span>
+                                <span class="num-tile-date">12-17</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="25" data-days="21" title="#25 · 2026-12-05 · 21d">
+                                <span class="num-tile-id">25</span>
+                                <span class="num-tile-days">21d</span>
+                                <span class="num-tile-date">12-05</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="26" data-days="49" title="#26 · 2026-11-07 · 49d">
+                                <span class="num-tile-id">26</span>
+                                <span class="num-tile-days">49d</span>
+                                <span class="num-tile-date">11-07</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="27" data-days="7" title="#27 · 2026-12-19 · 7d">
+                                <span class="num-tile-id">27</span>
+                                <span class="num-tile-days">7d</span>
+                                <span class="num-tile-date">12-19</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="28" data-days="23" title="#28 · 2026-12-03 · 23d">
+                                <span class="num-tile-id">28</span>
+                                <span class="num-tile-days">23d</span>
+                                <span class="num-tile-date">12-03</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="29" data-days="18" title="#29 · 2026-12-08 · 18d">
+                                <span class="num-tile-id">29</span>
+                                <span class="num-tile-days">18d</span>
+                                <span class="num-tile-date">12-08</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="30" data-days="25" title="#30 · 2026-12-01 · 25d">
+                                <span class="num-tile-id">30</span>
+                                <span class="num-tile-days">25d</span>
+                                <span class="num-tile-date">12-01</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="31" data-days="53" title="#31 · 2026-11-03 · 53d">
+                                <span class="num-tile-id">31</span>
+                                <span class="num-tile-days">53d</span>
+                                <span class="num-tile-date">11-03</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="32" data-days="30" title="#32 · 2026-11-26 · 30d">
+                                <span class="num-tile-id">32</span>
+                                <span class="num-tile-days">30d</span>
+                                <span class="num-tile-date">11-26</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="33" data-days="44" title="#33 · 2026-11-12 · 44d">
+                                <span class="num-tile-id">33</span>
+                                <span class="num-tile-days">44d</span>
+                                <span class="num-tile-date">11-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="34" data-days="4" title="#34 · 2026-12-22 · 4d">
+                                <span class="num-tile-id">34</span>
+                                <span class="num-tile-days">4d</span>
+                                <span class="num-tile-date">12-22</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="35" data-days="44" title="#35 · 2026-11-12 · 44d">
+                                <span class="num-tile-id">35</span>
+                                <span class="num-tile-days">44d</span>
+                                <span class="num-tile-date">11-12</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="36" data-days="32" title="#36 · 2026-11-24 · 32d">
+                                <span class="num-tile-id">36</span>
+                                <span class="num-tile-days">32d</span>
+                                <span class="num-tile-date">11-24</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="37" data-days="16" title="#37 · 2026-12-10 · 16d">
+                                <span class="num-tile-id">37</span>
+                                <span class="num-tile-days">16d</span>
+                                <span class="num-tile-date">12-10</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="38" data-days="21" title="#38 · 2026-12-05 · 21d">
+                                <span class="num-tile-id">38</span>
+                                <span class="num-tile-days">21d</span>
+                                <span class="num-tile-date">12-05</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="39" data-days="9" title="#39 · 2026-12-17 · 9d">
+                                <span class="num-tile-id">39</span>
+                                <span class="num-tile-days">9d</span>
+                                <span class="num-tile-date">12-17</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="40" data-days="11" title="#40 · 2026-12-15 · 11d">
+                                <span class="num-tile-id">40</span>
+                                <span class="num-tile-days">11d</span>
+                                <span class="num-tile-date">12-15</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="41" data-days="14" title="#41 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">41</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="42" data-days="14" title="#42 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">42</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="43" data-days="14" title="#43 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">43</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="44" data-days="0" title="#44 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">44</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="45" data-days="0" title="#45 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">45</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="46" data-days="0" title="#46 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">46</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="47" data-days="42" title="#47 · 2026-11-14 · 42d">
+                                <span class="num-tile-id">47</span>
+                                <span class="num-tile-days">42d</span>
+                                <span class="num-tile-date">11-14</span>
+                            </div>
+                            <div class="num-tile heat-cold" data-num="48" data-days="44" title="#48 · 2026-11-12 · 44d">
+                                <span class="num-tile-id">48</span>
+                                <span class="num-tile-days">44d</span>
+                                <span class="num-tile-date">11-12</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="49" data-days="14" title="#49 · 2026-12-12 · 14d">
+                                <span class="num-tile-id">49</span>
+                                <span class="num-tile-days">14d</span>
+                                <span class="num-tile-date">12-12</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="50" data-days="21" title="#50 · 2026-12-05 · 21d">
+                                <span class="num-tile-id">50</span>
+                                <span class="num-tile-days">21d</span>
+                                <span class="num-tile-date">12-05</span>
+                            </div>
+                            <div class="num-tile heat-fresh" data-num="51" data-days="0" title="#51 · 2026-12-26 · 0d">
+                                <span class="num-tile-id">51</span>
+                                <span class="num-tile-days">0d</span>
+                                <span class="num-tile-date">12-26</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="52" data-days="25" title="#52 · 2026-12-01 · 25d">
+                                <span class="num-tile-id">52</span>
+                                <span class="num-tile-days">25d</span>
+                                <span class="num-tile-date">12-01</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="53" data-days="9" title="#53 · 2026-12-17 · 9d">
+                                <span class="num-tile-id">53</span>
+                                <span class="num-tile-days">9d</span>
+                                <span class="num-tile-date">12-17</span>
+                            </div>
+                            <div class="num-tile heat-warm" data-num="54" data-days="16" title="#54 · 2026-12-10 · 16d">
+                                <span class="num-tile-id">54</span>
+                                <span class="num-tile-days">16d</span>
+                                <span class="num-tile-date">12-10</span>
+                            </div>
+                            <div class="num-tile heat-recent" data-num="55" data-days="9" title="#55 · 2026-12-17 · 9d">
+                                <span class="num-tile-id">55</span>
+                                <span class="num-tile-days">9d</span>
+                                <span class="num-tile-date">12-17</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
             <section class="section" id="cli">
                 <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Crawler &amp; Tooling: Go (Recommended) vs Python</h2>
-                    <p style="margin-bottom: 1rem;"><strong>Go Crawler (Recommended):</strong> Production crawling and rendering run on the standalone Go binary (<code>bin/vietlott-crawler</code>), which is ~1.7&times; faster and uses &lt;2 MB RAM. Because Vietlott geo-blocks non-Vietnam IP addresses, crawling runs on a local runner in Vietnam and commits daily updates to GitHub.</p>
-                    <p><strong>Python Package:</strong> The <code>vietlott-data</code> package on PyPI provides Python schemas and legacy CLI commands (<code>vietlott-crawl</code>, <code>vietlott-missing</code>) for Python workflows.</p>
+                    <h2 class="section-title" style="margin-bottom: 0.65rem;">Crawler &amp; Tooling: Go (Recommended) vs Python</h2>
+                    <div class="two-col-grid">
+                        <p style="font-size: 0.88rem;"><strong>Go Crawler (Recommended):</strong> Production crawling and rendering run on the standalone Go binary (<code>bin/vietlott-crawler</code>), which is ~1.7&times; faster and uses &lt;2 MB RAM. Because Vietlott geo-blocks non-Vietnam IP addresses, crawling runs on a local runner in Vietnam and commits daily updates to GitHub.</p>
+                        <p style="font-size: 0.88rem;"><strong>Python Package:</strong> The <code>vietlott-data</code> package on PyPI provides Python schemas and legacy CLI commands (<code>vietlott-crawl</code>, <code>vietlott-missing</code>) for Python workflows.</p>
+                    </div>
                 </div>
             </section>
         </main>
@@ -300,6 +632,30 @@
                     setTheme(current === "dark" ? "light" : "dark");
                 });
             }
+            document.querySelectorAll(".matrix-sort-btn").forEach(function (sortBtn) {
+                sortBtn.addEventListener("click", function () {
+                    const mode = this.getAttribute("data-sort");
+                    const card = this.closest(".analysis-card");
+                    if (!card) return;
+                    const matrix = card.querySelector(".number-matrix");
+                    if (!matrix) return;
+                    card.querySelectorAll(".matrix-sort-btn").forEach(function (b) {
+                        b.classList.toggle("active", b === sortBtn);
+                    });
+                    const tiles = Array.from(matrix.querySelectorAll(".num-tile"));
+                    tiles.sort(function (a, b) {
+                        const na = parseInt(a.getAttribute("data-num"), 10);
+                        const nb = parseInt(b.getAttribute("data-num"), 10);
+                        if (mode === "days") {
+                            const da = parseInt(a.getAttribute("data-days"), 10);
+                            const db = parseInt(b.getAttribute("data-days"), 10);
+                            return db !== da ? db - da : na - nb;
+                        }
+                        return na - nb;
+                    });
+                    tiles.forEach(function (t) { matrix.appendChild(t); });
+                });
+            });
         </script>
     </body>
 </html>

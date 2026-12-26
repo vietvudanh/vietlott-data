@@ -63,10 +63,7 @@
         </header>
         <main class="container">
             <section class="hero-section">
-                <div class="hero-pill">
-                    <span class="status-dot"></span>
-                    <span>Dataset &amp; Historical Statistics</span>
-                </div>
+                <span class="hero-eyebrow">Dataset &amp; Historical Statistics</span>
                 <h1 class="hero-title">Max 3D Pro — Historical Results &amp; Dataset (NDJSON)</h1>
                 <p class="hero-subtitle">Complete Vietlott Max 3D Pro draw history since 2021-09-14 (20 three-digit triplets across 4 prize tiers), updated daily.</p>
                 <div class="badges">
@@ -79,30 +76,49 @@
                     <a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl" class="btn btn-primary" target="_blank" rel="noreferrer">
                         <span>Download 3d_pro.jsonl (Raw NDJSON)</span>
                     </a>
-                    <a href="https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/max-3dpro" class="btn btn-secondary" target="_blank" rel="noreferrer">
+                    <a href="https://vietlott.vn/vi/san-pham/max-3d-pro/ket-qua.html" class="btn btn-secondary" target="_blank" rel="noreferrer">
                         <span>Official Vietlott Page</span>
                     </a>
                 </div>
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Dataset Overview &amp; Record Schema</h2>
-                    <p style="margin-bottom: 0.75rem;"><strong>Draw Schedule:</strong> Tuesday, Thursday, Saturday (18:00–18:30 ICT)</p>
-                    <p style="margin-bottom: 0.75rem;"><strong>Result Schema:</strong> <code>result</code> is a <strong>JSON object</strong> with the same 4 prize tier keys as Max 3D: <code>"Giải Đặc biệt"</code> (2 triplets), <code>"Giải Nhất"</code> (4 triplets), <code>"Giải Nhì"</code> (6 triplets), and <code>"Giải ba"</code> (8 triplets).</p>
-                    <p style="margin-bottom: 1rem;"><strong>Technical Notes:</strong> Max 3D Pro is drawn on Tuesday, Thursday, and Saturday, complementing Max 3D (Monday, Wednesday, Friday). Leading zeros are preserved as 3-digit strings.</p>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header">
-                            <span class="code-card-title">Latest Sample Record (data/3d_pro.jsonl)</span>
+                <div class="two-col-grid">
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.65rem;">Dataset Overview &amp; Schema</h2>
+                        <p style="margin-bottom: 0.5rem; font-size: 0.88rem;"><strong>Draw Schedule:</strong> Tuesday, Thursday, Saturday (18:00–18:30 ICT)</p>
+                        <p style="margin-bottom: 0.5rem; font-size: 0.88rem;"><strong>Result Schema:</strong> <code>result</code> is a <strong>JSON object</strong> with the same 4 prize tier keys as Max 3D: <code>"Giải Đặc biệt"</code> (2 triplets), <code>"Giải Nhất"</code> (4 triplets), <code>"Giải Nhì"</code> (6 triplets), and <code>"Giải ba"</code> (8 triplets).</p>
+                        <p style="margin-bottom: 0.75rem; font-size: 0.88rem;"><strong>Technical Notes:</strong> Max 3D Pro is drawn on Tuesday, Thursday, and Saturday, complementing Max 3D (Monday, Wednesday, Friday). Leading zeros are preserved as 3-digit strings.</p>
+                        <div class="code-card">
+                            <div class="code-card-header">
+                                <span class="code-card-title">Latest Sample Record (data/3d_pro.jsonl)</span>
+                            </div>
+                            <pre class="code-block code-wrap"><code>{&#34;date&#34;:&#34;2026-12-26&#34;,&#34;id&#34;:&#34;00823&#34;,&#34;result&#34;:{&#34;Giải Nhì&#34;:[&#34;770&#34;,&#34;613&#34;,&#34;502&#34;,&#34;848&#34;,&#34;786&#34;,&#34;078&#34;],&#34;Giải Nhất&#34;:[&#34;445&#34;,&#34;572&#34;,&#34;394&#34;,&#34;263&#34;],&#34;Giải ba&#34;:[&#34;067&#34;,&#34;065&#34;,&#34;606&#34;,&#34;192&#34;,&#34;715&#34;,&#34;437&#34;,&#34;323&#34;,&#34;455&#34;],&#34;Giải Đặc biệt&#34;:[&#34;308&#34;,&#34;591&#34;]}}</code></pre>
                         </div>
-                        <pre class="code-block"><code>{&#34;date&#34;:&#34;2026-12-26&#34;,&#34;id&#34;:&#34;00823&#34;,&#34;result&#34;:{&#34;Giải Nhì&#34;:[&#34;770&#34;,&#34;613&#34;,&#34;502&#34;,&#34;848&#34;,&#34;786&#34;,&#34;078&#34;],&#34;Giải Nhất&#34;:[&#34;445&#34;,&#34;572&#34;,&#34;394&#34;,&#34;263&#34;],&#34;Giải ba&#34;:[&#34;067&#34;,&#34;065&#34;,&#34;606&#34;,&#34;192&#34;,&#34;715&#34;,&#34;437&#34;,&#34;323&#34;,&#34;455&#34;],&#34;Giải Đặc biệt&#34;:[&#34;308&#34;,&#34;591&#34;]}}</code></pre>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.65rem;">Load in Python (Polars)</h2>
+                        <p style="margin-bottom: 0.75rem; font-size: 0.88rem;">Stream or read the raw NDJSON file directly from GitHub with zero authentication:</p>
+                        <div class="code-card">
+                            <div class="code-card-header">
+                                <span class="code-card-title">python</span>
+                            </div>
+                            <pre class="code-block"><code>import polars as pl
+
+url = "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl"
+df = pl.read_ndjson(url)
+print(df.head(5))</code></pre>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 1rem;">Recent 10 Draws</h2>
+                <div class="card card-flush">
+                    <div style="padding: 1rem 1.25rem 0.65rem;">
+                        <h2 class="section-title">Recent 10 Draws</h2>
+                    </div>
                     <div class="stats-table">
                         <table>
                             <thead>
@@ -171,24 +187,8 @@
 
             <section class="section">
                 <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Load in Python (Polars &amp; Pandas)</h2>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header">
-                            <span class="code-card-title">python</span>
-                        </div>
-                        <pre class="code-block"><code>import polars as pl
-
-url = "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl"
-df = pl.read_ndjson(url)
-print(df.head(5))</code></pre>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Explore Related Datasets &amp; Guides</h2>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+                    <h2 class="section-title" style="margin-bottom: 0.65rem;">Explore Related Datasets &amp; Guides</h2>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
                         <a href="../power-6-55/" class="btn btn-secondary btn-sm">Power 6/55</a>
                         <a href="../mega-6-45/" class="btn btn-secondary btn-sm">Mega 6/45</a>
                         <a href="../power-5-35/" class="btn btn-secondary btn-sm">Power 5/35</a>
@@ -244,6 +244,30 @@ print(df.head(5))</code></pre>
                     setTheme(current === "dark" ? "light" : "dark");
                 });
             }
+            document.querySelectorAll(".matrix-sort-btn").forEach(function (sortBtn) {
+                sortBtn.addEventListener("click", function () {
+                    const mode = this.getAttribute("data-sort");
+                    const card = this.closest(".analysis-card");
+                    if (!card) return;
+                    const matrix = card.querySelector(".number-matrix");
+                    if (!matrix) return;
+                    card.querySelectorAll(".matrix-sort-btn").forEach(function (b) {
+                        b.classList.toggle("active", b === sortBtn);
+                    });
+                    const tiles = Array.from(matrix.querySelectorAll(".num-tile"));
+                    tiles.sort(function (a, b) {
+                        const na = parseInt(a.getAttribute("data-num"), 10);
+                        const nb = parseInt(b.getAttribute("data-num"), 10);
+                        if (mode === "days") {
+                            const da = parseInt(a.getAttribute("data-days"), 10);
+                            const db = parseInt(b.getAttribute("data-days"), 10);
+                            return db !== da ? db - da : na - nb;
+                        }
+                        return na - nb;
+                    });
+                    tiles.forEach(function (t) { matrix.appendChild(t); });
+                });
+            });
         </script>
     </body>
 </html>

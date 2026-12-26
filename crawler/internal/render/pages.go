@@ -235,10 +235,45 @@ const pageFooterHTML = `        <footer class="footer">
                     setTheme(current === "dark" ? "light" : "dark");
                 });
             }
+            document.querySelectorAll(".matrix-sort-btn").forEach(function (sortBtn) {
+                sortBtn.addEventListener("click", function () {
+                    const mode = this.getAttribute("data-sort");
+                    const card = this.closest(".analysis-card");
+                    if (!card) return;
+                    const matrix = card.querySelector(".number-matrix");
+                    if (!matrix) return;
+                    card.querySelectorAll(".matrix-sort-btn").forEach(function (b) {
+                        b.classList.toggle("active", b === sortBtn);
+                    });
+                    const tiles = Array.from(matrix.querySelectorAll(".num-tile"));
+                    tiles.sort(function (a, b) {
+                        const na = parseInt(a.getAttribute("data-num"), 10);
+                        const nb = parseInt(b.getAttribute("data-num"), 10);
+                        if (mode === "days") {
+                            const da = parseInt(a.getAttribute("data-days"), 10);
+                            const db = parseInt(b.getAttribute("data-days"), 10);
+                            return db !== da ? db - da : na - nb;
+                        }
+                        return na - nb;
+                    });
+                    tiles.forEach(function (t) { matrix.appendChild(t); });
+                });
+            });
         </script>
     </body>
 </html>
 `
+
+func matrixSizeClass(count int) string {
+	switch {
+	case count <= 35:
+		return " matrix-7"
+	case count <= 45:
+		return " matrix-9"
+	default:
+		return ""
+	}
+}
 
 func renderProductPage(cfg productPageConfig, draws []Draw, stat productStat) string {
 	rawURL := "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/" + cfg.file
@@ -274,35 +309,62 @@ func renderProductPage(cfg productPageConfig, draws []Draw, stat productStat) st
 		if len(top10) > 10 {
 			top10 = top10[:10]
 		}
+		maxDays := 0
+		if len(top10) > 0 {
+			maxDays = top10[0].Days
+		}
+		byResult := append([]DaysRow{}, days...)
+		sortByResult(byResult)
+		maxNum := 0
+		if len(byResult) > 0 {
+			maxNum = byResult[len(byResult)-1].Result
+		}
 		extraStats = fmt.Sprintf(`            <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 1rem;">Top 10 Numbers by Days Since Last Appearance</h2>
-                    <div class="stats-table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Number</th>
-                                    <th>Last Appearance</th>
-                                    <th>Days Since</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                <div class="section-header-row">
+                    <div class="section-header">
+                        <span class="section-eyebrow">Absence Analytics</span>
+                        <h2 class="section-title">Days Since Last Appearance</h2>
+                    </div>
+                    <div class="heatmap-legend" aria-label="Days absent legend">
+                        <span class="legend-item"><span class="legend-swatch heat-fresh"></span>0d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-recent"></span>1–14d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-warm"></span>15–29d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-cold"></span>30+d</span>
+                    </div>
+                </div>
+                <div class="analysis-grid">
+                    <div class="card analysis-card">
+                        <div class="analysis-card-header">
+                            <h3>Top 10 Longest Absent</h3>
+                            <span class="analysis-card-meta">Max %dd</span>
+                        </div>
+                        <div class="cold-rank-list">
 %s
-                            </tbody>
-                        </table>
+                        </div>
+                    </div>
+                    <div class="card analysis-card">
+                        <div class="analysis-card-header">
+                            <h3>All %d Numbers Matrix (01–%02d)</h3>
+                            <div class="heatmap-toolbar">
+                                <div class="segmented-control" role="group" aria-label="Sort numbers">
+                                    <button type="button" class="segmented-btn matrix-sort-btn active" data-sort="num">01→%02d</button>
+                                    <button type="button" class="segmented-btn matrix-sort-btn" data-sort="days">Longest</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="number-matrix%s">
+%s
+                        </div>
                     </div>
                 </div>
             </section>
-`, daysSinceRows(top10))
+`, maxDays, coldRankItems(top10, maxDays), len(byResult), maxNum, maxNum, matrixSizeClass(len(byResult)), numberMatrixTiles(byResult))
 	}
 
 	header := pageHeaderHTML(cfg.title, cfg.description, cfg.slug+"/", "en", "", "")
 	return header + fmt.Sprintf(`        <main class="container">
             <section class="hero-section">
-                <div class="hero-pill">
-                    <span class="status-dot"></span>
-                    <span>Dataset &amp; Historical Statistics</span>
-                </div>
+                <span class="hero-eyebrow">Dataset &amp; Historical Statistics</span>
                 <h1 class="hero-title">%s</h1>
                 <p class="hero-subtitle">%s</p>
                 <div class="badges">
@@ -322,23 +384,42 @@ func renderProductPage(cfg productPageConfig, draws []Draw, stat productStat) st
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Dataset Overview &amp; Record Schema</h2>
-                    <p style="margin-bottom: 0.75rem;"><strong>Draw Schedule:</strong> %s</p>
-                    <p style="margin-bottom: 0.75rem;"><strong>Result Schema:</strong> %s</p>
-                    <p style="margin-bottom: 1rem;"><strong>Technical Notes:</strong> %s</p>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header">
-                            <span class="code-card-title">Latest Sample Record (data/%s)</span>
+                <div class="two-col-grid">
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.65rem;">Dataset Overview &amp; Schema</h2>
+                        <p style="margin-bottom: 0.5rem; font-size: 0.88rem;"><strong>Draw Schedule:</strong> %s</p>
+                        <p style="margin-bottom: 0.5rem; font-size: 0.88rem;"><strong>Result Schema:</strong> %s</p>
+                        <p style="margin-bottom: 0.75rem; font-size: 0.88rem;"><strong>Technical Notes:</strong> %s</p>
+                        <div class="code-card">
+                            <div class="code-card-header">
+                                <span class="code-card-title">Latest Sample Record (data/%s)</span>
+                            </div>
+                            <pre class="code-block code-wrap"><code>%s</code></pre>
                         </div>
-                        <pre class="code-block"><code>%s</code></pre>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.65rem;">Load in Python (Polars)</h2>
+                        <p style="margin-bottom: 0.75rem; font-size: 0.88rem;">Stream or read the raw NDJSON file directly from GitHub with zero authentication:</p>
+                        <div class="code-card">
+                            <div class="code-card-header">
+                                <span class="code-card-title">python</span>
+                            </div>
+                            <pre class="code-block"><code>import polars as pl
+
+url = "%s"
+df = pl.read_ndjson(url)
+print(df.head(5))</code></pre>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 1rem;">Recent 10 Draws</h2>
+                <div class="card card-flush">
+                    <div style="padding: 1rem 1.25rem 0.65rem;">
+                        <h2 class="section-title">Recent 10 Draws</h2>
+                    </div>
                     <div class="stats-table">
                         <table>
                             <thead>
@@ -357,24 +438,8 @@ func renderProductPage(cfg productPageConfig, draws []Draw, stat productStat) st
 
 %s            <section class="section">
                 <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Load in Python (Polars &amp; Pandas)</h2>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header">
-                            <span class="code-card-title">python</span>
-                        </div>
-                        <pre class="code-block"><code>import polars as pl
-
-url = "%s"
-df = pl.read_ndjson(url)
-print(df.head(5))</code></pre>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Explore Related Datasets &amp; Guides</h2>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+                    <h2 class="section-title" style="margin-bottom: 0.65rem;">Explore Related Datasets &amp; Guides</h2>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
                         <a href="../power-6-55/" class="btn btn-secondary btn-sm">Power 6/55</a>
                         <a href="../mega-6-45/" class="btn btn-secondary btn-sm">Mega 6/45</a>
                         <a href="../power-5-35/" class="btn btn-secondary btn-sm">Power 5/35</a>
@@ -404,7 +469,7 @@ print(df.head(5))</code></pre>
 		rawURL, cfg.file, cfg.officialURL,
 		html.EscapeString(cfg.schedule), cfg.schemaDesc, cfg.notes,
 		cfg.file, html.EscapeString(sampleLine),
-		recentRows, extraStats, rawURL) + pageFooterHTML
+		rawURL, recentRows, extraStats) + pageFooterHTML
 }
 
 func renderEnglishHomePage(stats []productStat, latestDate string, power655Draws []Draw) string {
@@ -420,37 +485,57 @@ func renderEnglishHomePage(stats []productStat, latestDate string, power655Draws
 		if len(top10) > 10 {
 			top10 = top10[:10]
 		}
+		maxDays := 0
+		if len(top10) > 0 {
+			maxDays = top10[0].Days
+		}
+		byResult := append([]DaysRow{}, days...)
+		sortByResult(byResult)
 		daysSection = fmt.Sprintf(`            <section class="section" id="analysis">
-                <div class="section-header">
-                    <span class="section-eyebrow">Statistical Analysis</span>
-                    <h2 class="section-title">Power 6/55 — Top 10 Numbers by Days Since Last Appearance</h2>
+                <div class="section-header-row">
+                    <div class="section-header">
+                        <span class="section-eyebrow">Statistical Analysis</span>
+                        <h2 class="section-title">Power 6/55 — Days Since Last Appearance</h2>
+                    </div>
+                    <div class="heatmap-legend" aria-label="Days absent legend">
+                        <span class="legend-item"><span class="legend-swatch heat-fresh"></span>0d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-recent"></span>1–14d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-warm"></span>15–29d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-cold"></span>30+d</span>
+                    </div>
                 </div>
-                <div class="card">
-                    <div class="stats-table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Number</th>
-                                    <th>Last Appearance</th>
-                                    <th>Days Since</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                <div class="analysis-grid">
+                    <div class="card analysis-card">
+                        <div class="analysis-card-header">
+                            <h3>Top 10 Longest Absent</h3>
+                            <span class="analysis-card-meta">Max %dd</span>
+                        </div>
+                        <div class="cold-rank-list">
 %s
-                            </tbody>
-                        </table>
+                        </div>
+                    </div>
+                    <div class="card analysis-card">
+                        <div class="analysis-card-header">
+                            <h3>All 55 Numbers Matrix (01–55)</h3>
+                            <div class="heatmap-toolbar">
+                                <div class="segmented-control" role="group" aria-label="Sort numbers">
+                                    <button type="button" class="segmented-btn matrix-sort-btn active" data-sort="num">01→55</button>
+                                    <button type="button" class="segmented-btn matrix-sort-btn" data-sort="days">Longest</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="number-matrix">
+%s
+                        </div>
                     </div>
                 </div>
             </section>
-`, daysSinceRows(top10))
+`, maxDays, coldRankItems(top10, maxDays), numberMatrixTiles(byResult))
 	}
 
 	return header + fmt.Sprintf(`        <main class="container">
             <section class="hero-section">
-                <div class="hero-pill">
-                    <span class="status-dot"></span>
-                    <span>Open Vietnamese Lottery Data Platform</span>
-                </div>
+                <span class="hero-eyebrow">Open Vietnamese Lottery Data Platform</span>
                 <h1 class="hero-title">Vietlott Historical Lottery Dataset</h1>
                 <p class="hero-subtitle">Free, daily-updated NDJSON datasets and statistical analysis for all seven official Vietlott games: Power 6/55, Mega 6/45, Power 5/35, Keno, Max 3D, Max 3D Pro, and Bingo18.</p>
                 <div class="badges">
@@ -473,7 +558,7 @@ func renderEnglishHomePage(stats []productStat, latestDate string, power655Draws
                     <h2 class="section-title">All 7 Vietlott Lottery Datasets</h2>
                     <p class="section-description">Automatically synchronized with the repository NDJSON files in <code>data/*.jsonl</code></p>
                 </div>
-                <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="card card-flush">
                     <div class="stats-table">
                         <table>
                             <thead>
@@ -498,34 +583,38 @@ func renderEnglishHomePage(stats []productStat, latestDate string, power655Draws
                     <span class="section-eyebrow">Individual Product Pages</span>
                     <h2 class="section-title">Dedicated Dataset Pages &amp; Raw Downloads</h2>
                 </div>
-                <div class="stats-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Product</th>
-                                <th>Result Structure</th>
-                                <th>Dedicated Page</th>
-                                <th>Raw NDJSON</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><strong>Power 6/55</strong></td><td>7 ints: 6 main numbers (1–55) + 1 bonus number (7th element)</td><td><a href="../power-6-55/">/power-6-55/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl">power655.jsonl</a></td></tr>
-                            <tr><td><strong>Mega 6/45</strong></td><td>6 ints: 6 winning numbers (1–45), <strong>no bonus number</strong></td><td><a href="../mega-6-45/">/mega-6-45/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl">power645.jsonl</a></td></tr>
-                            <tr><td><strong>Power 5/35</strong></td><td>6 ints: 5 main numbers (1–35) + 1 special number (6th element)</td><td><a href="../power-5-35/">/power-5-35/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power535.jsonl">power535.jsonl</a></td></tr>
-                            <tr><td><strong>Keno</strong></td><td>20 ints (1–80), plus <code>big_small</code> and <code>odd_even</code></td><td><a href="../keno/">/keno/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/keno.jsonl">keno.jsonl</a></td></tr>
-                            <tr><td><strong>Max 3D</strong></td><td>JSON object mapping 4 prize tiers to 20 3-digit strings</td><td><a href="../max-3d/">/max-3d/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d.jsonl">3d.jsonl</a></td></tr>
-                            <tr><td><strong>Max 3D Pro</strong></td><td>JSON object mapping 4 prize tiers to 20 3-digit strings</td><td><a href="../max-3d-pro/">/max-3d-pro/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl">3d_pro.jsonl</a></td></tr>
-                            <tr><td><strong>Bingo18</strong></td><td>3 ints (1–6), plus <code>total</code> (3–18) and <code>large_small</code></td><td><a href="../bingo18/">/bingo18/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl">bingo18.jsonl</a></td></tr>
-                        </tbody>
-                    </table>
+                <div class="card card-flush">
+                    <div class="stats-table schema-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Result Structure</th>
+                                    <th>Dedicated Page</th>
+                                    <th>Raw NDJSON</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Power 6/55</strong></td><td>7 ints: 6 main numbers (1–55) + 1 bonus number (7th element)</td><td><a href="../power-6-55/">/power-6-55/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl">power655.jsonl</a></td></tr>
+                                <tr><td><strong>Mega 6/45</strong></td><td>6 ints: 6 winning numbers (1–45), <strong>no bonus number</strong></td><td><a href="../mega-6-45/">/mega-6-45/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl">power645.jsonl</a></td></tr>
+                                <tr><td><strong>Power 5/35</strong></td><td>6 ints: 5 main numbers (1–35) + 1 special number (6th element)</td><td><a href="../power-5-35/">/power-5-35/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power535.jsonl">power535.jsonl</a></td></tr>
+                                <tr><td><strong>Keno</strong></td><td>20 ints (1–80), plus <code>big_small</code> and <code>odd_even</code></td><td><a href="../keno/">/keno/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/keno.jsonl">keno.jsonl</a></td></tr>
+                                <tr><td><strong>Max 3D</strong></td><td>JSON object mapping 4 prize tiers to 20 3-digit strings</td><td><a href="../max-3d/">/max-3d/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d.jsonl">3d.jsonl</a></td></tr>
+                                <tr><td><strong>Max 3D Pro</strong></td><td>JSON object mapping 4 prize tiers to 20 3-digit strings</td><td><a href="../max-3d-pro/">/max-3d-pro/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl">3d_pro.jsonl</a></td></tr>
+                                <tr><td><strong>Bingo18</strong></td><td>3 ints (1–6), plus <code>total</code> (3–18) and <code>large_small</code></td><td><a href="../bingo18/">/bingo18/</a></td><td><a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl">bingo18.jsonl</a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
 
 %s            <section class="section" id="cli">
                 <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Crawler &amp; Tooling: Go (Recommended) vs Python</h2>
-                    <p style="margin-bottom: 1rem;"><strong>Go Crawler (Recommended):</strong> Production crawling and rendering run on the standalone Go binary (<code>bin/vietlott-crawler</code>), which is ~1.7&times; faster and uses &lt;2 MB RAM. Because Vietlott geo-blocks non-Vietnam IP addresses, crawling runs on a local runner in Vietnam and commits daily updates to GitHub.</p>
-                    <p><strong>Python Package:</strong> The <code>vietlott-data</code> package on PyPI provides Python schemas and legacy CLI commands (<code>vietlott-crawl</code>, <code>vietlott-missing</code>) for Python workflows.</p>
+                    <h2 class="section-title" style="margin-bottom: 0.65rem;">Crawler &amp; Tooling: Go (Recommended) vs Python</h2>
+                    <div class="two-col-grid">
+                        <p style="font-size: 0.88rem;"><strong>Go Crawler (Recommended):</strong> Production crawling and rendering run on the standalone Go binary (<code>bin/vietlott-crawler</code>), which is ~1.7&times; faster and uses &lt;2 MB RAM. Because Vietlott geo-blocks non-Vietnam IP addresses, crawling runs on a local runner in Vietnam and commits daily updates to GitHub.</p>
+                        <p style="font-size: 0.88rem;"><strong>Python Package:</strong> The <code>vietlott-data</code> package on PyPI provides Python schemas and legacy CLI commands (<code>vietlott-crawl</code>, <code>vietlott-missing</code>) for Python workflows.</p>
+                    </div>
                 </div>
             </section>
         </main>
@@ -539,18 +628,17 @@ func renderDataSchemaPage() string {
 
 	return header + `        <main class="container">
             <section class="hero-section">
-                <div class="hero-pill">
-                    <span class="status-dot"></span>
-                    <span>Technical Specification</span>
-                </div>
+                <span class="hero-eyebrow">Technical Specification</span>
                 <h1 class="hero-title">NDJSON Data Schema Reference</h1>
                 <p class="hero-subtitle">Exact field definitions, data types, and winning-number semantics for all seven Vietlott lottery datasets in <code>data/*.jsonl</code>.</p>
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Common Record Fields</h2>
-                    <div class="stats-table">
+                <div class="card card-flush">
+                    <div style="padding: 1rem 1.25rem 0.65rem;">
+                        <h2 class="section-title">Common Record Fields</h2>
+                    </div>
+                    <div class="stats-table schema-table">
                         <table>
                             <thead>
                                 <tr>
@@ -571,9 +659,11 @@ func renderDataSchemaPage() string {
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 1rem;">Per-Product <code>result</code> Semantics</h2>
-                    <div class="stats-table">
+                <div class="card card-flush">
+                    <div style="padding: 1rem 1.25rem 0.65rem;">
+                        <h2 class="section-title">Per-Product <code>result</code> Semantics</h2>
+                    </div>
+                    <div class="stats-table schema-table">
                         <table>
                             <thead>
                                 <tr>
@@ -634,8 +724,8 @@ func renderDataSchemaPage() string {
 
             <section class="section">
                 <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Sample Records (All 7 Games)</h2>
-                    <div class="code-card" style="margin-bottom: 0;">
+                    <h2 class="section-title" style="margin-bottom: 0.65rem;">Sample Records (All 7 Games)</h2>
+                    <div class="code-card">
                         <div class="code-card-header"><span class="code-card-title">jsonl</span></div>
                         <pre class="code-block"><code>// Power 6/55 (6 main + 1 bonus)
 {"date":"2026-10-29","id":"01417","result":[9,29,33,38,45,46,53],"process_time":"2026-10-29T12:00:05Z"}
@@ -668,21 +758,19 @@ func renderPythonExamplesPage() string {
 
 	return header + `        <main class="container">
             <section class="hero-section">
-                <div class="hero-pill">
-                    <span class="status-dot"></span>
-                    <span>Developer Guide</span>
-                </div>
+                <span class="hero-eyebrow">Developer Guide</span>
                 <h1 class="hero-title">Python, Polars &amp; Pandas Examples</h1>
                 <p class="hero-subtitle">Practical recipes for loading Vietlott NDJSON files, separating main vs. bonus numbers, streaming large Keno datasets, and detecting missing draw IDs.</p>
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">1. Load Power 6/55 &amp; Separate Main vs. Bonus Numbers (Polars)</h2>
-                    <p style="margin-bottom: 0.75rem;">In Power 6/55, <code>result</code> has 7 elements (6 main numbers + 1 bonus number). In Mega 6/45, all 6 elements are main numbers.</p>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header"><span class="code-card-title">python (polars)</span></div>
-                        <pre class="code-block"><code>import polars as pl
+                <div class="two-col-grid">
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.5rem;">1. Power 6/55 Main vs. Bonus (Polars)</h2>
+                        <p style="margin-bottom: 0.65rem; font-size: 0.86rem;">In Power 6/55, <code>result</code> has 7 elements (6 main + 1 bonus). In Mega 6/45, all 6 are main numbers.</p>
+                        <div class="code-card">
+                            <div class="code-card-header"><span class="code-card-title">python (polars)</span></div>
+                            <pre class="code-block"><code>import polars as pl
 
 df = pl.read_ndjson("https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl")
 df = df.with_columns([
@@ -691,7 +779,6 @@ df = df.with_columns([
     pl.col("result").list.get(6).alias("bonus_number"),
 ])
 
-# Main number frequency (excluding the 7th bonus ball)
 main_freq = (
     df.explode("main_numbers")
     .group_by("main_numbers")
@@ -699,17 +786,15 @@ main_freq = (
     .sort("len", descending=True)
 )
 print(main_freq.head(10))</code></pre>
+                        </div>
                     </div>
-                </div>
-            </section>
 
-            <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">2. Stream High-Volume Keno Data Without Memory Spikes</h2>
-                    <p style="margin-bottom: 0.75rem;">Keno has over 90,000 draws. Use Polars lazy scanning (<code>pl.scan_ndjson</code>) or DuckDB to filter and aggregate in streaming fashion:</p>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header"><span class="code-card-title">python (polars lazy scan)</span></div>
-                        <pre class="code-block"><code>import polars as pl
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.5rem;">2. Stream Keno Without Memory Spikes</h2>
+                        <p style="margin-bottom: 0.65rem; font-size: 0.86rem;">Keno has over 90,000 draws. Use Polars lazy scanning (<code>pl.scan_ndjson</code>) to filter and aggregate lazily:</p>
+                        <div class="code-card">
+                            <div class="code-card-header"><span class="code-card-title">python (polars lazy scan)</span></div>
+                            <pre class="code-block"><code>import polars as pl
 
 keno_lazy = pl.scan_ndjson("data/keno.jsonl")
 recent_freq = (
@@ -722,16 +807,14 @@ recent_freq = (
     .collect()
 )
 print(recent_freq.head(10))</code></pre>
+                        </div>
                     </div>
-                </div>
-            </section>
 
-            <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">3. Analyze Mega 6/45 with Pandas</h2>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header"><span class="code-card-title">python (pandas)</span></div>
-                        <pre class="code-block"><code>import pandas as pd
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.5rem;">3. Analyze Mega 6/45 with Pandas</h2>
+                        <div class="code-card">
+                            <div class="code-card-header"><span class="code-card-title">python (pandas)</span></div>
+                            <pre class="code-block"><code>import pandas as pd
 
 url = "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl"
 df = pd.read_json(url, lines=True)
@@ -740,22 +823,21 @@ df["date"] = pd.to_datetime(df["date"])
 # Mega 6/45 has 6 main numbers and no bonus number
 freq = df.explode("result")["result"].value_counts()
 print(freq.head(10))</code></pre>
+                        </div>
                     </div>
-                </div>
-            </section>
 
-            <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">4. Detect Missing Draw IDs</h2>
-                    <div class="code-card" style="margin-bottom: 0;">
-                        <div class="code-card-header"><span class="code-card-title">python</span></div>
-                        <pre class="code-block"><code>import polars as pl
+                    <div class="card">
+                        <h2 class="section-title" style="margin-bottom: 0.5rem;">4. Detect Missing Draw IDs</h2>
+                        <div class="code-card">
+                            <div class="code-card-header"><span class="code-card-title">python</span></div>
+                            <pre class="code-block"><code>import polars as pl
 
 df = pl.read_ndjson("data/power655.jsonl")
 ids = set(df["id"].str.strip_chars("#").cast(pl.Int64).to_list())
 expected = set(range(min(ids), max(ids) + 1))
 missing = sorted(expected - ids)
 print(f"Missing draws: {missing}")</code></pre>
+                        </div>
                     </div>
                 </div>
             </section>

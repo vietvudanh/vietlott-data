@@ -28,105 +28,103 @@ const benchmarkURL = "https://github.com/vietvudanh/vietlott-data/blob/main/docs
 
 const mlSection = `<!-- BEGIN_MACHINE_LEARNING_SECTION -->
             <section class="section">
-                <a
-                    href="` + mlReadmeURL + `"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="ml-card-banner"
-                >
-                    <div class="ml-card-content">
-                        <div class="ml-card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                <div class="banner-grid">
+                    <a
+                        href="` + mlReadmeURL + `"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="ml-card-banner"
+                    >
+                        <div class="ml-card-content">
+                            <div class="ml-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                            </div>
+                            <div class="ml-card-text">
+                                <h3 data-vi="Phân tích Machine Learning" data-en="Machine Learning Analysis">Phân tích Machine Learning</h3>
+                                <p data-vi="Khám phá các mô hình dự đoán và backtest dữ liệu xổ số Vietlott" data-en="Explore prediction models and backtesting for Vietlott lottery data">Khám phá các mô hình dự đoán và backtest dữ liệu xổ số Vietlott</p>
+                            </div>
                         </div>
-                        <div class="ml-card-text">
-                            <h3 data-vi="Phân tích Machine Learning →" data-en="Machine Learning Analysis →">Phân tích Machine Learning →</h3>
-                            <p data-vi="Khám phá các mô hình dự đoán và backtest dữ liệu xổ số Vietlott" data-en="Explore prediction models and backtesting for Vietlott lottery data">Khám phá các mô hình dự đoán và backtest dữ liệu xổ số Vietlott</p>
+                        <div class="ml-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </div>
-                    </div>
-                    <div class="ml-card-arrow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </div>
-                </a>
+                    </a>
 
-                <a
-                    href="` + benchmarkURL + `"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="ml-card-banner"
-                    style="margin-top: 1rem;"
-                >
-                    <div class="ml-card-content">
-                        <div class="ml-card-icon" style="background-color: #059669;">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <a
+                        href="` + benchmarkURL + `"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="ml-card-banner banner-emerald"
+                    >
+                        <div class="ml-card-content">
+                            <div class="ml-card-icon" style="background-color: #059669;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            </div>
+                            <div class="ml-card-text">
+                                <h3 data-vi="So sánh Tốc độ Crawler (Go vs Python)" data-en="Crawler Benchmark (Go vs Python)">So sánh Tốc độ Crawler (Go vs Python)</h3>
+                                <p data-vi="Hiệu năng, độ trễ và tài nguyên RAM giữa bộ cào Go và Python legacy" data-en="Latency, throughput, and memory comparison between Go and legacy Python crawlers">Hiệu năng, độ trễ và tài nguyên RAM giữa bộ cào Go và Python legacy</p>
+                            </div>
                         </div>
-                        <div class="ml-card-text">
-                            <h3 data-vi="So sánh Tốc độ Crawler (Go vs Python) →" data-en="Crawler Performance Benchmark (Go vs Python) →">So sánh Tốc độ Crawler (Go vs Python) →</h3>
-                            <p data-vi="Đánh giá chi tiết hiệu năng, độ trễ và tài nguyên RAM giữa bộ cào Go mới và Python legacy" data-en="Detailed latency, throughput, and memory comparison between the Go and legacy Python crawlers">Đánh giá chi tiết hiệu năng, độ trễ và tài nguyên RAM giữa bộ cào Go mới và Python legacy</p>
+                        <div class="ml-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </div>
-                    </div>
-                    <div class="ml-card-arrow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </div>
-                </a>
+                    </a>
+                </div>
             </section>
             <!-- END_MACHINE_LEARNING_SECTION -->`
 
 const daysSinceSectionTemplate = `<!-- BEGIN_DAYS_SINCE_SECTION -->
             <section class="section" id="analysis">
-                <div class="section-header">
-                    <span class="section-eyebrow" data-vi="Phân tích Thống kê" data-en="Statistical Analysis">Phân tích Thống kê</span>
-                    <h2
-                        class="section-title"
-                        data-vi="Phân tích Power 6/55 - Số ngày vắng mặt"
-                        data-en="Power 6/55 - Days Since Last Appearance"
-                    >
-                        Power 6/55 - Days Since Last Appearance
-                    </h2>
-                </div>
-                <div class="card">
-                    <h3
-                        style="margin-bottom: 1rem"
-                        data-vi="Top 10 số lâu chưa xuất hiện"
-                        data-en="Top 10 Numbers by Days Since Last Appearance"
-                    >
-                        Top 10 số lâu chưa xuất hiện
-                    </h3>
-                    <div class="stats-table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th data-vi="Số" data-en="Number">Số</th>
-                                    <th data-vi="Lần xuất hiện cuối" data-en="Last Appearance">Lần xuất hiện cuối</th>
-                                    <th data-vi="Số ngày vắng mặt" data-en="Days Since">Số ngày vắng mặt</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-%s
-                            </tbody>
-                        </table>
+                <div class="section-header-row">
+                    <div class="section-header">
+                        <span class="section-eyebrow" data-vi="Phân tích Thống kê" data-en="Statistical Analysis">Phân tích Thống kê</span>
+                        <h2
+                            class="section-title"
+                            data-vi="Power 6/55 — Số ngày vắng mặt"
+                            data-en="Power 6/55 — Days Since Last Appearance"
+                        >
+                            Power 6/55 — Số ngày vắng mặt
+                        </h2>
+                    </div>
+                    <div class="heatmap-legend" aria-label="Days absent legend">
+                        <span class="legend-item"><span class="legend-swatch heat-fresh"></span>0d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-recent"></span>1–14d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-warm"></span>15–29d</span>
+                        <span class="legend-item"><span class="legend-swatch heat-cold"></span>30+d</span>
                     </div>
                 </div>
-                <div class="card" style="margin-top: 1.25rem">
-                    <h3
-                        style="margin-bottom: 1rem"
-                        data-vi="Số ngày từ lần xuất hiện cuối cùng (tất cả các số)"
-                        data-en="Days Since Last Appearance (All Numbers)"
-                    >
-                        Số ngày từ lần xuất hiện cuối cùng (tất cả các số)
-                    </h3>
-                    <div class="stats-table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th data-vi="Số" data-en="Number">Số</th>
-                                    <th data-vi="Lần xuất hiện cuối" data-en="Last Appearance">Lần xuất hiện cuối</th>
-                                    <th data-vi="Số ngày vắng mặt" data-en="Days Since">Số ngày vắng mặt</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                <div class="analysis-grid">
+                    <div class="card analysis-card">
+                        <div class="analysis-card-header">
+                            <h3
+                                data-vi="Top 10 lâu chưa ra"
+                                data-en="Top 10 Longest Absent"
+                            >
+                                Top 10 lâu chưa ra
+                            </h3>
+                            <span class="analysis-card-meta">Max %dd</span>
+                        </div>
+                        <div class="cold-rank-list">
 %s
-                            </tbody>
-                        </table>
+                        </div>
+                    </div>
+                    <div class="card analysis-card">
+                        <div class="analysis-card-header">
+                            <h3
+                                data-vi="Ma trận tất cả 55 số (01–55)"
+                                data-en="All 55 Numbers Matrix (01–55)"
+                            >
+                                Ma trận tất cả 55 số (01–55)
+                            </h3>
+                            <div class="heatmap-toolbar">
+                                <div class="segmented-control" role="group" aria-label="Sort numbers">
+                                    <button type="button" class="segmented-btn matrix-sort-btn active" data-sort="num">01→55</button>
+                                    <button type="button" class="segmented-btn matrix-sort-btn" data-sort="days" data-vi="Lâu nhất" data-en="Longest">Lâu nhất</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="number-matrix">
+%s
+                        </div>
                     </div>
                 </div>
             </section>
@@ -203,14 +201,59 @@ func statsTableRows(stats []productStat) string {
 	return strings.Join(rows, "\n")
 }
 
-func daysSinceRows(rows []DaysRow) string {
+func heatClass(days int) string {
+	switch {
+	case days == 0:
+		return "heat-fresh"
+	case days <= 14:
+		return "heat-recent"
+	case days <= 29:
+		return "heat-warm"
+	default:
+		return "heat-cold"
+	}
+}
+
+func shortDate(dateStr string) string {
+	if len(dateStr) == 10 {
+		return dateStr[5:]
+	}
+	return dateStr
+}
+
+func coldRankItems(rows []DaysRow, maxDays int) string {
+	if maxDays < 1 {
+		maxDays = 1
+	}
+	out := make([]string, 0, len(rows))
+	for i, r := range rows {
+		pct := (r.Days*100 + maxDays/2) / maxDays
+		topClass := ""
+		if i < 3 {
+			topClass = " is-top3"
+		}
+		out = append(out, fmt.Sprintf(`                            <div class="cold-rank-item%s">
+                                <span class="rank-idx">%02d</span>
+                                <span class="ball-badge">%02d</span>
+                                <div class="cold-bar-col">
+                                    <div class="cold-bar-track"><div class="cold-bar-fill" style="width: %d%%"></div></div>
+                                    <span class="cold-date">%s</span>
+                                </div>
+                                <span class="cold-days-val">%dd</span>
+                            </div>`, topClass, i+1, r.Result, pct, formatDate(r.LastDate), r.Days))
+	}
+	return strings.Join(out, "\n")
+}
+
+func numberMatrixTiles(rows []DaysRow) string {
 	out := make([]string, 0, len(rows))
 	for _, r := range rows {
-		out = append(out, fmt.Sprintf(`                                <tr>
-                                    <td><strong>%d</strong></td>
-                                    <td>%s</td>
-                                    <td>%d</td>
-                                </tr>`, r.Result, formatDate(r.LastDate), r.Days))
+		ds := formatDate(r.LastDate)
+		out = append(out, fmt.Sprintf(`                            <div class="num-tile %s" data-num="%d" data-days="%d" title="#%02d · %s · %dd">
+                                <span class="num-tile-id">%02d</span>
+                                <span class="num-tile-days">%dd</span>
+                                <span class="num-tile-date">%s</span>
+                            </div>`, heatClass(r.Days), r.Result, r.Days, r.Result, ds, r.Days, r.Result, r.Days, shortDate(ds)))
 	}
 	return strings.Join(out, "\n")
 }
@@ -224,9 +267,13 @@ func daysSinceSection(draws []Draw) string {
 	if len(top10) > 10 {
 		top10 = top10[:10]
 	}
+	maxDays := 0
+	if len(top10) > 0 {
+		maxDays = top10[0].Days
+	}
 	byResult := append([]DaysRow{}, days...)
 	sortByResult(byResult)
-	return fmt.Sprintf(daysSinceSectionTemplate, daysSinceRows(top10), daysSinceRows(byResult))
+	return fmt.Sprintf(daysSinceSectionTemplate, maxDays, coldRankItems(top10, maxDays), numberMatrixTiles(byResult))
 }
 
 // replaceInner substitutes every match of pattern (which must wrap the

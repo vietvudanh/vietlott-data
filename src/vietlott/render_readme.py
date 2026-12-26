@@ -309,7 +309,7 @@ class ReadmeGenerator:
         last_appearance = last_appearance.with_columns(
             (pl.lit(latest_date) - pl.col("last_date")).dt.total_days().alias("days_since")
         )
-        last_appearance = last_appearance.sort("days_since", descending=True)
+        last_appearance = last_appearance.sort(["days_since", "result"], descending=[True, False])
         return last_appearance
 
     def _get_data_overview(self) -> str:
@@ -340,16 +340,16 @@ class ReadmeGenerator:
             return df_to_markdown(df_stats)
         return "No data available"
 
-    def _generate_power655_analysis(self, df: pl.DataFrame) -> str:
+    def _generate_power655_analysis(self, df: pl.DataFrame, now: Optional[datetime] = None) -> str:
         """Generate detailed Power 6/55 analysis section."""
         if df.is_empty():
-            return "## Power 6/55 Analysis\n\n> No data available for analysis.\n"
+            return "## Power 6/55 Analysis\n\n> No data available for analysis."
 
         try:
             # Calculate stats for different periods
             stats_all = self._balance_long_df(self._calculate_stats(df))
 
-            current_date = datetime.now().date()
+            current_date = (now or datetime.now()).date()
             stats_30d = self._balance_long_df(
                 self._calculate_stats(df.filter(pl.col("date") >= (current_date - timedelta(days=30))))
             )
@@ -360,11 +360,17 @@ class ReadmeGenerator:
                 self._calculate_stats(df.filter(pl.col("date") >= (current_date - timedelta(days=90))))
             )
 
-            recent_results = df.head(10)
+            recent_cols = ["date", "id", "result", "process_time"]
+            recent_results = (
+                df.head(10)
+                .with_columns([pl.lit("").alias(c) for c in recent_cols if c not in df.columns])
+                .select(recent_cols)
+            )
 
             # Days since last appearance
             days_since_all = self._calculate_days_since_last_appearance(df)
             top10_days_since = days_since_all.head(10)
+            days_since_balanced = self._balance_long_df(days_since_all.sort("result"))
 
             # Convert to markdown
             recent_results_md = df_to_markdown(recent_results)
@@ -373,7 +379,7 @@ class ReadmeGenerator:
             stats_60d_md = df_to_markdown(stats_60d)
             stats_90d_md = df_to_markdown(stats_90d)
             top10_days_since_md = df_to_markdown(top10_days_since)
-            days_since_all_md = df_to_markdown(days_since_all.sort("result"))
+            days_since_all_md = df_to_markdown(days_since_balanced)
 
             return f"""## Power 6/55 Analysis
 
@@ -398,14 +404,12 @@ class ReadmeGenerator:
 {top10_days_since_md}
 
 ### Days Since Last Appearance - All Numbers
-{days_since_all_md}
-
-"""
+{days_since_all_md}"""
         except Exception as e:
             logger.exception(f"Error generating Power 6/55 analysis: {e}")
-            return "## Power 6/55 Analysis\n\n> Error generating analysis.\n"
+            return "## Power 6/55 Analysis\n\n> Error generating analysis."
 
-    def generate_readme(self) -> str:
+    def generate_readme(self, now: Optional[datetime] = None) -> str:
         """Generate the complete README content."""
         logger.info("Starting README generation...")
 
@@ -416,33 +420,22 @@ class ReadmeGenerator:
         header = self.templates.get_header()
         toc = self.templates.get_toc()
         data_overview = self._get_data_overview()
-        power655_analysis = self._generate_power655_analysis(df_power655)
+        power655_analysis = self._generate_power655_analysis(df_power655, now=now)
         how_it_works = self.templates.get_how_it_works()
         install_section = self.templates.get_install_section()
 
-        # Combine all sections
-        readme_content = f"""{header}
-
-{toc}
-
-## Predictions
-
-Prediction models are at [/src/machine_learning](./src/machine_learning/).
-
-For background on these models, see the [Machine Learning README](./src/machine_learning/).
-
-## Data Statistics
-
-{data_overview}
-
-{power655_analysis}
-
-{how_it_works}
-
-{install_section}
-"""
-
-        return readme_content
+        sections = [
+            header.strip(),
+            toc.strip(),
+            "## Predictions\n\n"
+            "Prediction models are at [/src/machine_learning](./src/machine_learning/).\n\n"
+            "For background on these models, see the [Machine Learning README](./src/machine_learning/).",
+            f"## Data Statistics\n\n{data_overview}",
+            power655_analysis.strip(),
+            how_it_works.strip(),
+            install_section.strip(),
+        ]
+        return "\n\n".join(sections) + "\n"
 
     def save_readme(self, output_path: Optional[Path] = None) -> None:
         """Generate and save README to file."""

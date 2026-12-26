@@ -63,18 +63,17 @@
         </header>
         <main class="container">
             <section class="hero-section">
-                <div class="hero-pill">
-                    <span class="status-dot"></span>
-                    <span>Technical Specification</span>
-                </div>
+                <span class="hero-eyebrow">Technical Specification</span>
                 <h1 class="hero-title">NDJSON Data Schema Reference</h1>
                 <p class="hero-subtitle">Exact field definitions, data types, and winning-number semantics for all seven Vietlott lottery datasets in <code>data/*.jsonl</code>.</p>
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Common Record Fields</h2>
-                    <div class="stats-table">
+                <div class="card card-flush">
+                    <div style="padding: 1rem 1.25rem 0.65rem;">
+                        <h2 class="section-title">Common Record Fields</h2>
+                    </div>
+                    <div class="stats-table schema-table">
                         <table>
                             <thead>
                                 <tr>
@@ -95,9 +94,11 @@
             </section>
 
             <section class="section">
-                <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 1rem;">Per-Product <code>result</code> Semantics</h2>
-                    <div class="stats-table">
+                <div class="card card-flush">
+                    <div style="padding: 1rem 1.25rem 0.65rem;">
+                        <h2 class="section-title">Per-Product <code>result</code> Semantics</h2>
+                    </div>
+                    <div class="stats-table schema-table">
                         <table>
                             <thead>
                                 <tr>
@@ -158,8 +159,8 @@
 
             <section class="section">
                 <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Sample Records (All 7 Games)</h2>
-                    <div class="code-card" style="margin-bottom: 0;">
+                    <h2 class="section-title" style="margin-bottom: 0.65rem;">Sample Records (All 7 Games)</h2>
+                    <div class="code-card">
                         <div class="code-card-header"><span class="code-card-title">jsonl</span></div>
                         <pre class="code-block"><code>// Power 6/55 (6 main + 1 bonus)
 {"date":"2026-10-29","id":"01417","result":[9,29,33,38,45,46,53],"process_time":"2026-10-29T12:00:05Z"}
@@ -215,6 +216,30 @@
                     setTheme(current === "dark" ? "light" : "dark");
                 });
             }
+            document.querySelectorAll(".matrix-sort-btn").forEach(function (sortBtn) {
+                sortBtn.addEventListener("click", function () {
+                    const mode = this.getAttribute("data-sort");
+                    const card = this.closest(".analysis-card");
+                    if (!card) return;
+                    const matrix = card.querySelector(".number-matrix");
+                    if (!matrix) return;
+                    card.querySelectorAll(".matrix-sort-btn").forEach(function (b) {
+                        b.classList.toggle("active", b === sortBtn);
+                    });
+                    const tiles = Array.from(matrix.querySelectorAll(".num-tile"));
+                    tiles.sort(function (a, b) {
+                        const na = parseInt(a.getAttribute("data-num"), 10);
+                        const nb = parseInt(b.getAttribute("data-num"), 10);
+                        if (mode === "days") {
+                            const da = parseInt(a.getAttribute("data-days"), 10);
+                            const db = parseInt(b.getAttribute("data-days"), 10);
+                            return db !== da ? db - da : na - nb;
+                        }
+                        return na - nb;
+                    });
+                    tiles.forEach(function (t) { matrix.appendChild(t); });
+                });
+            });
         </script>
     </body>
 </html>

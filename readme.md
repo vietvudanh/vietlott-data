@@ -23,14 +23,13 @@
 
 | Product | Raw NDJSON File | Dedicated Page | Official Results | `result` Field Structure |
 |---------|-----------------|----------------|------------------|--------------------------|
-| **Power 6/55** | [data/power655.jsonl](data/power655.jsonl) | [/power-6-55/](https://vietvudanh.github.io/vietlott-data/power-6-55/) | [Vietlott 6/55](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/655) | `int[7]`: 6 main numbers (1–55) + **1 bonus number** (`result[6]`) |
-| **Mega 6/45** | [data/power645.jsonl](data/power645.jsonl) | [/mega-6-45/](https://vietvudanh.github.io/vietlott-data/mega-6-45/) | [Vietlott 6/45](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/645) | `int[6]`: 6 winning numbers (1–45), **NO bonus number** |
-| **Power 5/35** | [data/power535.jsonl](data/power535.jsonl) | [/power-5-35/](https://vietvudanh.github.io/vietlott-data/power-5-35/) | [Vietlott 5/35](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/535) | `int[6]`: 5 main numbers (1–35) + **1 special number** (`result[5]`) |
-| **Keno** | [data/keno.jsonl](data/keno.jsonl) | [/keno/](https://vietvudanh.github.io/vietlott-data/keno/) | [Vietlott Keno](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-keno) | `int[20]`: 20 numbers (1–80), plus `big_small` & `odd_even` |
-| **Max 3D** | [data/3d.jsonl](data/3d.jsonl) | [/max-3d/](https://vietvudanh.github.io/vietlott-data/max-3d/) | [Vietlott Max 3D](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/max-3d) | `object`: 4 prize tiers (`Giải Đặc biệt`, `Nhất`, `Nhì`, `ba`) -> 20 3-digit strings |
-| **Max 3D Pro** | [data/3d_pro.jsonl](data/3d_pro.jsonl) | [/max-3d-pro/](https://vietvudanh.github.io/vietlott-data/max-3d-pro/) | [Vietlott Max 3D Pro](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/max-3dpro) | `object`: 4 prize tiers -> 20 3-digit strings |
-| **Bingo18** | [data/bingo18.jsonl](data/bingo18.jsonl) | [/bingo18/](https://vietvudanh.github.io/vietlott-data/bingo18/) | [Vietlott Bingo18](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-bingo18) | `int[3]`: 3 numbers (1–6), plus `total` (3–18) & `large_small` |
-
+| **Power 6/55** | [data/power655.jsonl](data/power655.jsonl) | [/power-6-55/](https://vietvudanh.github.io/vietlott-data/power-6-55/) | [Vietlott 6/55](https://vietlott.vn/vi/san-pham/power-6-55/ket-qua.html) | `int[7]`: 6 main numbers (1–55) + **1 bonus number** (`result[6]`) |
+| **Mega 6/45** | [data/power645.jsonl](data/power645.jsonl) | [/mega-6-45/](https://vietvudanh.github.io/vietlott-data/mega-6-45/) | [Vietlott 6/45](https://vietlott.vn/vi/san-pham/mega-6-45/ket-qua.html) | `int[6]`: 6 winning numbers (1–45), **NO bonus number** |
+| **Power 5/35** | [data/power535.jsonl](data/power535.jsonl) | [/power-5-35/](https://vietvudanh.github.io/vietlott-data/power-5-35/) | [Vietlott 5/35](https://vietlott.vn/vi/san-pham/lotto-5-35/ket-qua.html) | `int[6]`: 5 main numbers (1–35) + **1 special number** (`result[5]`) |
+| **Keno** | [data/keno.jsonl](data/keno.jsonl) | [/keno/](https://vietvudanh.github.io/vietlott-data/keno/) | [Vietlott Keno](https://vietlott.vn/vi/san-pham/keno/ket-qua.html) | `int[20]`: 20 numbers (1–80), plus `big_small` & `odd_even` |
+| **Max 3D** | [data/3d.jsonl](data/3d.jsonl) | [/max-3d/](https://vietvudanh.github.io/vietlott-data/max-3d/) | [Vietlott Max 3D](https://vietlott.vn/vi/san-pham/max-3d/ket-qua.html) | `object`: 4 prize tiers (`Giải Đặc biệt`, `Nhất`, `Nhì`, `ba`) -> 20 3-digit strings |
+| **Max 3D Pro** | [data/3d_pro.jsonl](data/3d_pro.jsonl) | [/max-3d-pro/](https://vietvudanh.github.io/vietlott-data/max-3d-pro/) | [Vietlott Max 3D Pro](https://vietlott.vn/vi/san-pham/max-3d-pro/ket-qua.html) | `object`: 4 prize tiers -> 20 3-digit strings |
+| **Bingo18** | [data/bingo18.jsonl](data/bingo18.jsonl) | [/bingo18/](https://vietvudanh.github.io/vietlott-data/bingo18/) | [Vietlott Bingo18](https://vietlott.vn/vi/san-pham/bingo-18/ket-qua.html) | `int[3]`: 3 numbers (1–6), plus `total` (3–18) & `large_small` |
 
 ## Table of Contents
 
@@ -64,7 +63,6 @@ df = df.with_columns([
 ])
 print(df.head(5))
 ```
-
 
 ## Predictions
 
@@ -213,72 +211,34 @@ For background on these models, see the [Machine Learning README](./src/machine_
 | 32 | 2026-11-26 | 30 |
 
 ### Days Since Last Appearance - All Numbers
-| result | last_date | days_since |
-| --- | --- | --- |
-| 1 | 2026-11-10 | 46 |
-| 2 | 2026-12-19 | 7 |
-| 3 | 2026-12-12 | 14 |
-| 4 | 2026-12-24 | 2 |
-| 5 | 2026-12-22 | 4 |
-| 6 | 2026-12-19 | 7 |
-| 7 | 2026-12-26 | 0 |
-| 8 | 2026-12-05 | 21 |
-| 9 | 2026-12-19 | 7 |
-| 10 | 2026-12-19 | 7 |
-| 11 | 2026-12-05 | 21 |
-| 12 | 2026-12-15 | 11 |
-| 13 | 2026-12-01 | 25 |
-| 14 | 2026-12-24 | 2 |
-| 15 | 2026-12-08 | 18 |
-| 16 | 2026-12-10 | 16 |
-| 17 | 2026-12-12 | 14 |
-| 18 | 2026-12-24 | 2 |
-| 19 | 2026-12-24 | 2 |
-| 20 | 2026-12-26 | 0 |
-| 21 | 2026-12-26 | 0 |
-| 22 | 2026-11-03 | 53 |
-| 23 | 2026-12-17 | 9 |
-| 24 | 2026-12-17 | 9 |
-| 25 | 2026-12-05 | 21 |
-| 26 | 2026-11-07 | 49 |
-| 27 | 2026-12-19 | 7 |
-| 28 | 2026-12-03 | 23 |
-| 29 | 2026-12-08 | 18 |
-| 30 | 2026-12-01 | 25 |
-| 31 | 2026-11-03 | 53 |
-| 32 | 2026-11-26 | 30 |
-| 33 | 2026-11-12 | 44 |
-| 34 | 2026-12-22 | 4 |
-| 35 | 2026-11-12 | 44 |
-| 36 | 2026-11-24 | 32 |
-| 37 | 2026-12-10 | 16 |
-| 38 | 2026-12-05 | 21 |
-| 39 | 2026-12-17 | 9 |
-| 40 | 2026-12-15 | 11 |
-| 41 | 2026-12-12 | 14 |
-| 42 | 2026-12-12 | 14 |
-| 43 | 2026-12-12 | 14 |
-| 44 | 2026-12-26 | 0 |
-| 45 | 2026-12-26 | 0 |
-| 46 | 2026-12-26 | 0 |
-| 47 | 2026-11-14 | 42 |
-| 48 | 2026-11-12 | 44 |
-| 49 | 2026-12-12 | 14 |
-| 50 | 2026-12-05 | 21 |
-| 51 | 2026-12-26 | 0 |
-| 52 | 2026-12-01 | 25 |
-| 53 | 2026-12-17 | 9 |
-| 54 | 2026-12-10 | 16 |
-| 55 | 2026-12-17 | 9 |
-
-
+| result | last_date | days_since | -1 | 1result | 1last_date | 1days_since | -2 | 2result | 2last_date | 2days_since |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-11-10 | 46 |  | 21 | 2026-12-26 | 0 |  | 41 | 2026-12-12 | 14 |
+| 2 | 2026-12-19 | 7 |  | 22 | 2026-11-03 | 53 |  | 42 | 2026-12-12 | 14 |
+| 3 | 2026-12-12 | 14 |  | 23 | 2026-12-17 | 9 |  | 43 | 2026-12-12 | 14 |
+| 4 | 2026-12-24 | 2 |  | 24 | 2026-12-17 | 9 |  | 44 | 2026-12-26 | 0 |
+| 5 | 2026-12-22 | 4 |  | 25 | 2026-12-05 | 21 |  | 45 | 2026-12-26 | 0 |
+| 6 | 2026-12-19 | 7 |  | 26 | 2026-11-07 | 49 |  | 46 | 2026-12-26 | 0 |
+| 7 | 2026-12-26 | 0 |  | 27 | 2026-12-19 | 7 |  | 47 | 2026-11-14 | 42 |
+| 8 | 2026-12-05 | 21 |  | 28 | 2026-12-03 | 23 |  | 48 | 2026-11-12 | 44 |
+| 9 | 2026-12-19 | 7 |  | 29 | 2026-12-08 | 18 |  | 49 | 2026-12-12 | 14 |
+| 10 | 2026-12-19 | 7 |  | 30 | 2026-12-01 | 25 |  | 50 | 2026-12-05 | 21 |
+| 11 | 2026-12-05 | 21 |  | 31 | 2026-11-03 | 53 |  | 51 | 2026-12-26 | 0 |
+| 12 | 2026-12-15 | 11 |  | 32 | 2026-11-26 | 30 |  | 52 | 2026-12-01 | 25 |
+| 13 | 2026-12-01 | 25 |  | 33 | 2026-11-12 | 44 |  | 53 | 2026-12-17 | 9 |
+| 14 | 2026-12-24 | 2 |  | 34 | 2026-12-22 | 4 |  | 54 | 2026-12-10 | 16 |
+| 15 | 2026-12-08 | 18 |  | 35 | 2026-11-12 | 44 |  | 55 | 2026-12-17 | 9 |
+| 16 | 2026-12-10 | 16 |  | 36 | 2026-11-24 | 32 |  |  |  |  |
+| 17 | 2026-12-12 | 14 |  | 37 | 2026-12-10 | 16 |  |  |  |  |
+| 18 | 2026-12-24 | 2 |  | 38 | 2026-12-05 | 21 |  |  |  |  |
+| 19 | 2026-12-24 | 2 |  | 39 | 2026-12-17 | 9 |  |  |  |  |
+| 20 | 2026-12-26 | 0 |  | 40 | 2026-12-15 | 11 |  |  |  |  |
 
 ## How It Works
 
 Vietlott blocks non-Vietnam IPs ([issue #13](https://github.com/vietvudanh/vietlott-data/issues/13)), so crawling runs on a scheduled local runner (`bin/github_data.sh`) and commits updated data back to GitHub.
 
 For architecture and runner setup, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). For performance and speed metrics comparing Go vs Python, see [docs/BENCHMARK.md](docs/BENCHMARK.md).
-
 
 ## Installation & Usage
 
@@ -343,4 +303,3 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE).
 <div align="center">
   <strong>If you find this project useful, please consider giving it a star!</strong>
 </div>
-
