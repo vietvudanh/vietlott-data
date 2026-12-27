@@ -63,62 +63,46 @@
         </header>
         <main class="container">
             <section class="hero-section">
-                <span class="hero-eyebrow">Dataset &amp; Historical Statistics</span>
+                <div class="hero-pill">
+                    <span class="status-dot"></span>
+                    <span>Dataset &amp; Historical Statistics</span>
+                </div>
                 <h1 class="hero-title">Bingo18 — Historical Results &amp; Dataset (NDJSON)</h1>
                 <p class="hero-subtitle">Complete Vietlott Bingo18 fast-draw history (3 numbers from 1–6, sum 3–18), updated daily.</p>
                 <div class="badges">
-                    <span class="badge badge-green"><span>Latest Draw: 2026-12-26 (ID 0202864)</span></span>
-                    <span class="badge"><span>Total Draws: 752</span></span>
-                    <span class="badge"><span>Total Records: 107,028</span></span>
-                    <span class="badge"><span>Coverage: 2024-12-03 to 2026-12-26</span></span>
+                    <span class="badge badge-green"><span>Latest Draw: 2026-12-27 (ID 0202903)</span></span>
+                    <span class="badge"><span>Total Draws: 753</span></span>
+                    <span class="badge"><span>Total Records: 107,067</span></span>
+                    <span class="badge"><span>Coverage: 2024-12-03 to 2026-12-27</span></span>
                 </div>
                 <div class="hero-actions">
                     <a href="https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl" class="btn btn-primary" target="_blank" rel="noreferrer">
                         <span>Download bingo18.jsonl (Raw NDJSON)</span>
                     </a>
-                    <a href="https://vietlott.vn/vi/san-pham/bingo-18/ket-qua.html" class="btn btn-secondary" target="_blank" rel="noreferrer">
+                    <a href="https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-bingo18" class="btn btn-secondary" target="_blank" rel="noreferrer">
                         <span>Official Vietlott Page</span>
                     </a>
                 </div>
             </section>
 
             <section class="section">
-                <div class="two-col-grid">
-                    <div class="card">
-                        <h2 class="section-title" style="margin-bottom: 0.65rem;">Dataset Overview &amp; Schema</h2>
-                        <p style="margin-bottom: 0.5rem; font-size: 0.88rem;"><strong>Draw Schedule:</strong> Daily every 10 minutes (06:00–21:53 ICT)</p>
-                        <p style="margin-bottom: 0.5rem; font-size: 0.88rem;"><strong>Result Schema:</strong> <code>result</code> is an array of <strong>3 integers</strong> (each 1–6, representing three dice/numbers), accompanied by <code>total</code> (integer sum 3–18), <code>large_small</code> (<code>"Nhỏ"</code>, <code>"Hòa"</code>, or <code>"Lớn"</code>), and <code>process_time</code>.</p>
-                        <p style="margin-bottom: 0.75rem; font-size: 0.88rem;"><strong>Technical Notes:</strong> With 3 independent numbers from 1 to 6, there are 6³ = 216 possible ordered outcomes per draw. Use <code>polars.scan_ndjson('data/bingo18.jsonl')</code> for fast aggregations over all 97,000+ records.</p>
-                        <div class="code-card">
-                            <div class="code-card-header">
-                                <span class="code-card-title">Latest Sample Record (data/bingo18.jsonl)</span>
-                            </div>
-                            <pre class="code-block code-wrap"><code>{&#34;date&#34;:&#34;2026-12-26&#34;,&#34;id&#34;:&#34;0202864&#34;,&#34;result&#34;:[5,6,6],&#34;total&#34;:17,&#34;large_small&#34;:&#34;Lớn&#34;,&#34;process_time&#34;:&#34;2026-12-26T12:00:28Z&#34;}</code></pre>
+                <div class="card">
+                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Dataset Overview &amp; Record Schema</h2>
+                    <p style="margin-bottom: 0.75rem;"><strong>Draw Schedule:</strong> Daily every 10 minutes (06:00–21:53 ICT)</p>
+                    <p style="margin-bottom: 0.75rem;"><strong>Result Schema:</strong> <code>result</code> is an array of <strong>3 integers</strong> (each 1–6, representing three dice/numbers), accompanied by <code>total</code> (integer sum 3–18), <code>large_small</code> (<code>"Nhỏ"</code>, <code>"Hòa"</code>, or <code>"Lớn"</code>), and <code>process_time</code>.</p>
+                    <p style="margin-bottom: 1rem;"><strong>Technical Notes:</strong> With 3 independent numbers from 1 to 6, there are 6³ = 216 possible ordered outcomes per draw. Use <code>polars.scan_ndjson('data/bingo18.jsonl')</code> for fast aggregations over all 97,000+ records.</p>
+                    <div class="code-card" style="margin-bottom: 0;">
+                        <div class="code-card-header">
+                            <span class="code-card-title">Latest Sample Record (data/bingo18.jsonl)</span>
                         </div>
-                    </div>
-
-                    <div class="card">
-                        <h2 class="section-title" style="margin-bottom: 0.65rem;">Load in Python (Polars)</h2>
-                        <p style="margin-bottom: 0.75rem; font-size: 0.88rem;">Stream or read the raw NDJSON file directly from GitHub with zero authentication:</p>
-                        <div class="code-card">
-                            <div class="code-card-header">
-                                <span class="code-card-title">python</span>
-                            </div>
-                            <pre class="code-block"><code>import polars as pl
-
-url = "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl"
-df = pl.read_ndjson(url)
-print(df.head(5))</code></pre>
-                        </div>
+                        <pre class="code-block"><code>{&#34;date&#34;:&#34;2026-12-27&#34;,&#34;id&#34;:&#34;0202903&#34;,&#34;result&#34;:[1,3,3],&#34;total&#34;:7,&#34;large_small&#34;:&#34;Nhỏ&#34;,&#34;process_time&#34;:&#34;2026-12-27T00:00:22Z&#34;}</code></pre>
                     </div>
                 </div>
             </section>
 
             <section class="section">
-                <div class="card card-flush">
-                    <div style="padding: 1rem 1.25rem 0.65rem;">
-                        <h2 class="section-title">Recent 10 Draws</h2>
-                    </div>
+                <div class="card">
+                    <h2 class="section-title" style="margin-bottom: 1rem;">Recent 10 Draws</h2>
                     <div class="stats-table">
                         <table>
                             <thead>
@@ -130,54 +114,54 @@ print(df.head(5))</code></pre>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>2026-12-26</td>
-                                    <td><strong>0202864</strong></td>
-                                    <td><code>[5, 6, 6]</code></td>
+                                    <td>2026-12-27</td>
+                                    <td><strong>0202903</strong></td>
+                                    <td><code>[1, 3, 3]</code></td>
                                 </tr>
                                 <tr>
-                                    <td>2026-12-26</td>
-                                    <td><strong>0202863</strong></td>
-                                    <td><code>[1, 4, 5]</code></td>
-                                </tr>
-                                <tr>
-                                    <td>2026-12-26</td>
-                                    <td><strong>0202862</strong></td>
-                                    <td><code>[3, 4, 6]</code></td>
-                                </tr>
-                                <tr>
-                                    <td>2026-12-26</td>
-                                    <td><strong>0202861</strong></td>
-                                    <td><code>[2, 4, 6]</code></td>
-                                </tr>
-                                <tr>
-                                    <td>2026-12-26</td>
-                                    <td><strong>0202860</strong></td>
-                                    <td><code>[1, 3, 5]</code></td>
-                                </tr>
-                                <tr>
-                                    <td>2026-12-26</td>
-                                    <td><strong>0202859</strong></td>
-                                    <td><code>[1, 4, 6]</code></td>
-                                </tr>
-                                <tr>
-                                    <td>2026-12-26</td>
-                                    <td><strong>0202858</strong></td>
-                                    <td><code>[1, 5, 5]</code></td>
-                                </tr>
-                                <tr>
-                                    <td>2026-12-26</td>
-                                    <td><strong>0202857</strong></td>
+                                    <td>2026-12-27</td>
+                                    <td><strong>0202902</strong></td>
                                     <td><code>[1, 2, 4]</code></td>
                                 </tr>
                                 <tr>
-                                    <td>2026-12-26</td>
-                                    <td><strong>0202856</strong></td>
-                                    <td><code>[1, 1, 2]</code></td>
+                                    <td>2026-12-27</td>
+                                    <td><strong>0202901</strong></td>
+                                    <td><code>[5, 5, 6]</code></td>
                                 </tr>
                                 <tr>
-                                    <td>2026-12-26</td>
-                                    <td><strong>0202855</strong></td>
-                                    <td><code>[2, 6, 6]</code></td>
+                                    <td>2026-12-27</td>
+                                    <td><strong>0202900</strong></td>
+                                    <td><code>[1, 3, 6]</code></td>
+                                </tr>
+                                <tr>
+                                    <td>2026-12-27</td>
+                                    <td><strong>0202899</strong></td>
+                                    <td><code>[1, 3, 5]</code></td>
+                                </tr>
+                                <tr>
+                                    <td>2026-12-27</td>
+                                    <td><strong>0202898</strong></td>
+                                    <td><code>[1, 1, 4]</code></td>
+                                </tr>
+                                <tr>
+                                    <td>2026-12-27</td>
+                                    <td><strong>0202897</strong></td>
+                                    <td><code>[1, 2, 5]</code></td>
+                                </tr>
+                                <tr>
+                                    <td>2026-12-27</td>
+                                    <td><strong>0202896</strong></td>
+                                    <td><code>[3, 3, 5]</code></td>
+                                </tr>
+                                <tr>
+                                    <td>2026-12-27</td>
+                                    <td><strong>0202895</strong></td>
+                                    <td><code>[2, 2, 6]</code></td>
+                                </tr>
+                                <tr>
+                                    <td>2026-12-27</td>
+                                    <td><strong>0202894</strong></td>
+                                    <td><code>[1, 1, 6]</code></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -187,8 +171,24 @@ print(df.head(5))</code></pre>
 
             <section class="section">
                 <div class="card">
-                    <h2 class="section-title" style="margin-bottom: 0.65rem;">Explore Related Datasets &amp; Guides</h2>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Load in Python (Polars &amp; Pandas)</h2>
+                    <div class="code-card" style="margin-bottom: 0;">
+                        <div class="code-card-header">
+                            <span class="code-card-title">python</span>
+                        </div>
+                        <pre class="code-block"><code>import polars as pl
+
+url = "https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl"
+df = pl.read_ndjson(url)
+print(df.head(5))</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="card">
+                    <h2 class="section-title" style="margin-bottom: 0.75rem;">Explore Related Datasets &amp; Guides</h2>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
                         <a href="../power-6-55/" class="btn btn-secondary btn-sm">Power 6/55</a>
                         <a href="../mega-6-45/" class="btn btn-secondary btn-sm">Mega 6/45</a>
                         <a href="../power-5-35/" class="btn btn-secondary btn-sm">Power 5/35</a>
@@ -244,30 +244,6 @@ print(df.head(5))</code></pre>
                     setTheme(current === "dark" ? "light" : "dark");
                 });
             }
-            document.querySelectorAll(".matrix-sort-btn").forEach(function (sortBtn) {
-                sortBtn.addEventListener("click", function () {
-                    const mode = this.getAttribute("data-sort");
-                    const card = this.closest(".analysis-card");
-                    if (!card) return;
-                    const matrix = card.querySelector(".number-matrix");
-                    if (!matrix) return;
-                    card.querySelectorAll(".matrix-sort-btn").forEach(function (b) {
-                        b.classList.toggle("active", b === sortBtn);
-                    });
-                    const tiles = Array.from(matrix.querySelectorAll(".num-tile"));
-                    tiles.sort(function (a, b) {
-                        const na = parseInt(a.getAttribute("data-num"), 10);
-                        const nb = parseInt(b.getAttribute("data-num"), 10);
-                        if (mode === "days") {
-                            const da = parseInt(a.getAttribute("data-days"), 10);
-                            const db = parseInt(b.getAttribute("data-days"), 10);
-                            return db !== da ? db - da : na - nb;
-                        }
-                        return na - nb;
-                    });
-                    tiles.forEach(function (t) { matrix.appendChild(t); });
-                });
-            });
         </script>
     </body>
 </html>

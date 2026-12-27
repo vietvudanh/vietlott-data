@@ -23,13 +23,14 @@
 
 | Product | Raw NDJSON File | Dedicated Page | Official Results | `result` Field Structure |
 |---------|-----------------|----------------|------------------|--------------------------|
-| **Power 6/55** | [data/power655.jsonl](data/power655.jsonl) | [/power-6-55/](https://vietvudanh.github.io/vietlott-data/power-6-55/) | [Vietlott 6/55](https://vietlott.vn/vi/san-pham/power-6-55/ket-qua.html) | `int[7]`: 6 main numbers (1–55) + **1 bonus number** (`result[6]`) |
-| **Mega 6/45** | [data/power645.jsonl](data/power645.jsonl) | [/mega-6-45/](https://vietvudanh.github.io/vietlott-data/mega-6-45/) | [Vietlott 6/45](https://vietlott.vn/vi/san-pham/mega-6-45/ket-qua.html) | `int[6]`: 6 winning numbers (1–45), **NO bonus number** |
-| **Power 5/35** | [data/power535.jsonl](data/power535.jsonl) | [/power-5-35/](https://vietvudanh.github.io/vietlott-data/power-5-35/) | [Vietlott 5/35](https://vietlott.vn/vi/san-pham/lotto-5-35/ket-qua.html) | `int[6]`: 5 main numbers (1–35) + **1 special number** (`result[5]`) |
-| **Keno** | [data/keno.jsonl](data/keno.jsonl) | [/keno/](https://vietvudanh.github.io/vietlott-data/keno/) | [Vietlott Keno](https://vietlott.vn/vi/san-pham/keno/ket-qua.html) | `int[20]`: 20 numbers (1–80), plus `big_small` & `odd_even` |
-| **Max 3D** | [data/3d.jsonl](data/3d.jsonl) | [/max-3d/](https://vietvudanh.github.io/vietlott-data/max-3d/) | [Vietlott Max 3D](https://vietlott.vn/vi/san-pham/max-3d/ket-qua.html) | `object`: 4 prize tiers (`Giải Đặc biệt`, `Nhất`, `Nhì`, `ba`) -> 20 3-digit strings |
-| **Max 3D Pro** | [data/3d_pro.jsonl](data/3d_pro.jsonl) | [/max-3d-pro/](https://vietvudanh.github.io/vietlott-data/max-3d-pro/) | [Vietlott Max 3D Pro](https://vietlott.vn/vi/san-pham/max-3d-pro/ket-qua.html) | `object`: 4 prize tiers -> 20 3-digit strings |
-| **Bingo18** | [data/bingo18.jsonl](data/bingo18.jsonl) | [/bingo18/](https://vietvudanh.github.io/vietlott-data/bingo18/) | [Vietlott Bingo18](https://vietlott.vn/vi/san-pham/bingo-18/ket-qua.html) | `int[3]`: 3 numbers (1–6), plus `total` (3–18) & `large_small` |
+| **Power 6/55** | [data/power655.jsonl](data/power655.jsonl) | [/power-6-55/](https://vietvudanh.github.io/vietlott-data/power-6-55/) | [Vietlott 6/55](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/655) | `int[7]`: 6 main numbers (1–55) + **1 bonus number** (`result[6]`) |
+| **Mega 6/45** | [data/power645.jsonl](data/power645.jsonl) | [/mega-6-45/](https://vietvudanh.github.io/vietlott-data/mega-6-45/) | [Vietlott 6/45](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/645) | `int[6]`: 6 winning numbers (1–45), **NO bonus number** |
+| **Power 5/35** | [data/power535.jsonl](data/power535.jsonl) | [/power-5-35/](https://vietvudanh.github.io/vietlott-data/power-5-35/) | [Vietlott 5/35](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/535) | `int[6]`: 5 main numbers (1–35) + **1 special number** (`result[5]`) |
+| **Keno** | [data/keno.jsonl](data/keno.jsonl) | [/keno/](https://vietvudanh.github.io/vietlott-data/keno/) | [Vietlott Keno](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-keno) | `int[20]`: 20 numbers (1–80), plus `big_small` & `odd_even` |
+| **Max 3D** | [data/3d.jsonl](data/3d.jsonl) | [/max-3d/](https://vietvudanh.github.io/vietlott-data/max-3d/) | [Vietlott Max 3D](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/max-3d) | `object`: 4 prize tiers (`Giải Đặc biệt`, `Nhất`, `Nhì`, `ba`) -> 20 3-digit strings |
+| **Max 3D Pro** | [data/3d_pro.jsonl](data/3d_pro.jsonl) | [/max-3d-pro/](https://vietvudanh.github.io/vietlott-data/max-3d-pro/) | [Vietlott Max 3D Pro](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/max-3dpro) | `object`: 4 prize tiers -> 20 3-digit strings |
+| **Bingo18** | [data/bingo18.jsonl](data/bingo18.jsonl) | [/bingo18/](https://vietvudanh.github.io/vietlott-data/bingo18/) | [Vietlott Bingo18](https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-bingo18) | `int[3]`: 3 numbers (1–6), plus `total` (3–18) & `large_small` |
+
 
 ## Table of Contents
 
@@ -64,6 +65,7 @@ df = df.with_columns([
 print(df.head(5))
 ```
 
+
 ## Predictions
 
 Prediction models are at [/src/machine_learning](./src/machine_learning/).
@@ -76,11 +78,11 @@ For background on these models, see the [Machine Learning README](./src/machine_
 | --- | --- | --- | --- | --- | --- | --- |
 | Power 655 | 1442 | 2017-08-01 | 2026-12-26 | 1442 | 00001 | 01442 |
 | Power 645 | 1409 | 2017-10-25 | 2026-12-25 | 1409 | 00198 | 01606 |
-| Power 535 | 546 | 2025-06-29 | 2026-12-26 | 1091 | 00001 | 01091 |
-| Keno | 779 | 2022-12-04 | 2026-12-26 | 96960 | #0110271 | #0307971 |
+| Power 535 | 546 | 2025-06-29 | 2026-12-26 | 1092 | 00001 | 01092 |
+| Keno | 780 | 2022-12-04 | 2026-12-27 | 96989 | #0110271 | #0308000 |
 | 3D | 1176 | 2019-04-22 | 2026-12-25 | 1176 | 00001 | 01176 |
 | 3D Pro | 823 | 2021-09-14 | 2026-12-26 | 823 | 00001 | 00823 |
-| Bingo18 | 752 | 2024-12-03 | 2026-12-26 | 107028 | 0083123 | 0202864 |
+| Bingo18 | 753 | 2024-12-03 | 2026-12-27 | 107067 | 0083123 | 0202903 |
 
 ## Power 6/55 Analysis
 
@@ -127,50 +129,50 @@ For background on these models, see the [Machine Learning README](./src/machine_
 #### Last 30 Days
 | result | count | % | -1 | 1result | 1count | 1% | -2 | 2result | 2count | 2% |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2 | 3 | 3.06 |  | 23 | 2 | 2.04 |  | 50 | 1 | 1.02 |
-| 3 | 3 | 3.06 |  | 24 | 2 | 2.04 |  | 51 | 2 | 2.04 |
-| 4 | 3 | 3.06 |  | 25 | 1 | 1.02 |  | 52 | 1 | 1.02 |
-| 5 | 2 | 2.04 |  | 27 | 2 | 2.04 |  | 53 | 1 | 1.02 |
-| 6 | 1 | 1.02 |  | 28 | 2 | 2.04 |  | 54 | 1 | 1.02 |
-| 7 | 3 | 3.06 |  | 29 | 1 | 1.02 |  | 55 | 2 | 2.04 |
-| 8 | 2 | 2.04 |  | 30 | 1 | 1.02 |  |  |  |  |
-| 9 | 3 | 3.06 |  | 32 | 1 | 1.02 |  |  |  |  |
-| 10 | 1 | 1.02 |  | 34 | 4 | 4.08 |  |  |  |  |
-| 11 | 2 | 2.04 |  | 37 | 3 | 3.06 |  |  |  |  |
-| 12 | 1 | 1.02 |  | 38 | 2 | 2.04 |  |  |  |  |
-| 13 | 1 | 1.02 |  | 39 | 4 | 4.08 |  |  |  |  |
-| 14 | 4 | 4.08 |  | 40 | 2 | 2.04 |  |  |  |  |
-| 15 | 1 | 1.02 |  | 41 | 2 | 2.04 |  |  |  |  |
-| 16 | 2 | 2.04 |  | 42 | 2 | 2.04 |  |  |  |  |
-| 17 | 2 | 2.04 |  | 43 | 2 | 2.04 |  |  |  |  |
-| 18 | 3 | 3.06 |  | 44 | 4 | 4.08 |  |  |  |  |
-| 19 | 3 | 3.06 |  | 45 | 3 | 3.06 |  |  |  |  |
-| 20 | 2 | 2.04 |  | 46 | 1 | 1.02 |  |  |  |  |
-| 21 | 4 | 4.08 |  | 49 | 3 | 3.06 |  |  |  |  |
+| 2 | 3 | 3.3 |  | 23 | 2 | 2.2 |  | 51 | 2 | 2.2 |
+| 3 | 3 | 3.3 |  | 24 | 1 | 1.1 |  | 52 | 1 | 1.1 |
+| 4 | 3 | 3.3 |  | 25 | 1 | 1.1 |  | 53 | 1 | 1.1 |
+| 5 | 2 | 2.2 |  | 27 | 2 | 2.2 |  | 54 | 1 | 1.1 |
+| 6 | 1 | 1.1 |  | 28 | 1 | 1.1 |  | 55 | 1 | 1.1 |
+| 7 | 3 | 3.3 |  | 29 | 1 | 1.1 |  |  |  |  |
+| 8 | 2 | 2.2 |  | 30 | 1 | 1.1 |  |  |  |  |
+| 9 | 3 | 3.3 |  | 34 | 3 | 3.3 |  |  |  |  |
+| 10 | 1 | 1.1 |  | 37 | 3 | 3.3 |  |  |  |  |
+| 11 | 2 | 2.2 |  | 38 | 2 | 2.2 |  |  |  |  |
+| 12 | 1 | 1.1 |  | 39 | 4 | 4.4 |  |  |  |  |
+| 13 | 1 | 1.1 |  | 40 | 2 | 2.2 |  |  |  |  |
+| 14 | 3 | 3.3 |  | 41 | 2 | 2.2 |  |  |  |  |
+| 15 | 1 | 1.1 |  | 42 | 2 | 2.2 |  |  |  |  |
+| 16 | 2 | 2.2 |  | 43 | 2 | 2.2 |  |  |  |  |
+| 17 | 2 | 2.2 |  | 44 | 4 | 4.4 |  |  |  |  |
+| 18 | 2 | 2.2 |  | 45 | 3 | 3.3 |  |  |  |  |
+| 19 | 3 | 3.3 |  | 46 | 1 | 1.1 |  |  |  |  |
+| 20 | 2 | 2.2 |  | 49 | 3 | 3.3 |  |  |  |  |
+| 21 | 4 | 4.4 |  | 50 | 1 | 1.1 |  |  |  |  |
 
 #### Last 60 Days
 | result | count | % | -1 | 1result | 1count | 1% | -2 | 2result | 2count | 2% |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | 0.53 |  | 21 | 6 | 3.17 |  | 41 | 4 | 2.12 |
-| 2 | 4 | 2.12 |  | 22 | 2 | 1.06 |  | 42 | 3 | 1.59 |
-| 3 | 4 | 2.12 |  | 23 | 3 | 1.59 |  | 43 | 5 | 2.65 |
-| 4 | 3 | 1.59 |  | 24 | 2 | 1.06 |  | 44 | 6 | 3.17 |
-| 5 | 4 | 2.12 |  | 25 | 2 | 1.06 |  | 45 | 6 | 3.17 |
-| 6 | 3 | 1.59 |  | 26 | 2 | 1.06 |  | 46 | 3 | 1.59 |
-| 7 | 4 | 2.12 |  | 27 | 3 | 1.59 |  | 47 | 1 | 0.53 |
-| 8 | 2 | 1.06 |  | 28 | 5 | 2.65 |  | 48 | 1 | 0.53 |
-| 9 | 5 | 2.65 |  | 29 | 3 | 1.59 |  | 49 | 5 | 2.65 |
-| 10 | 2 | 1.06 |  | 30 | 1 | 0.53 |  | 50 | 4 | 2.12 |
-| 11 | 3 | 1.59 |  | 31 | 2 | 1.06 |  | 51 | 4 | 2.12 |
-| 12 | 3 | 1.59 |  | 32 | 1 | 0.53 |  | 52 | 3 | 1.59 |
-| 13 | 2 | 1.06 |  | 33 | 2 | 1.06 |  | 53 | 3 | 1.59 |
-| 14 | 5 | 2.65 |  | 34 | 7 | 3.7 |  | 54 | 3 | 1.59 |
-| 15 | 2 | 1.06 |  | 35 | 2 | 1.06 |  | 55 | 4 | 2.12 |
-| 16 | 3 | 1.59 |  | 36 | 5 | 2.65 |  |  |  |  |
-| 17 | 3 | 1.59 |  | 37 | 3 | 1.59 |  |  |  |  |
-| 18 | 5 | 2.65 |  | 38 | 5 | 2.65 |  |  |  |  |
-| 19 | 4 | 2.12 |  | 39 | 8 | 4.23 |  |  |  |  |
-| 20 | 5 | 2.65 |  | 40 | 3 | 1.59 |  |  |  |  |
+| 1 | 1 | 0.55 |  | 21 | 6 | 3.3 |  | 41 | 4 | 2.2 |
+| 2 | 4 | 2.2 |  | 22 | 2 | 1.1 |  | 42 | 3 | 1.65 |
+| 3 | 4 | 2.2 |  | 23 | 3 | 1.65 |  | 43 | 5 | 2.75 |
+| 4 | 3 | 1.65 |  | 24 | 2 | 1.1 |  | 44 | 6 | 3.3 |
+| 5 | 4 | 2.2 |  | 25 | 2 | 1.1 |  | 45 | 6 | 3.3 |
+| 6 | 3 | 1.65 |  | 26 | 2 | 1.1 |  | 46 | 3 | 1.65 |
+| 7 | 4 | 2.2 |  | 27 | 2 | 1.1 |  | 47 | 1 | 0.55 |
+| 8 | 2 | 1.1 |  | 28 | 4 | 2.2 |  | 48 | 1 | 0.55 |
+| 9 | 4 | 2.2 |  | 29 | 3 | 1.65 |  | 49 | 5 | 2.75 |
+| 10 | 2 | 1.1 |  | 30 | 1 | 0.55 |  | 50 | 3 | 1.65 |
+| 11 | 3 | 1.65 |  | 31 | 1 | 0.55 |  | 51 | 4 | 2.2 |
+| 12 | 3 | 1.65 |  | 32 | 1 | 0.55 |  | 52 | 3 | 1.65 |
+| 13 | 2 | 1.1 |  | 33 | 2 | 1.1 |  | 53 | 3 | 1.65 |
+| 14 | 5 | 2.75 |  | 34 | 7 | 3.85 |  | 54 | 3 | 1.65 |
+| 15 | 2 | 1.1 |  | 35 | 1 | 0.55 |  | 55 | 4 | 2.2 |
+| 16 | 3 | 1.65 |  | 36 | 5 | 2.75 |  |  |  |  |
+| 17 | 3 | 1.65 |  | 37 | 3 | 1.65 |  |  |  |  |
+| 18 | 4 | 2.2 |  | 38 | 5 | 2.75 |  |  |  |  |
+| 19 | 4 | 2.2 |  | 39 | 8 | 4.4 |  |  |  |  |
+| 20 | 5 | 2.75 |  | 40 | 3 | 1.65 |  |  |  |  |
 
 #### Last 90 Days
 | result | count | % | -1 | 1result | 1count | 1% | -2 | 2result | 2count | 2% |
@@ -211,34 +213,72 @@ For background on these models, see the [Machine Learning README](./src/machine_
 | 32 | 2026-11-26 | 30 |
 
 ### Days Since Last Appearance - All Numbers
-| result | last_date | days_since | -1 | 1result | 1last_date | 1days_since | -2 | 2result | 2last_date | 2days_since |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-11-10 | 46 |  | 21 | 2026-12-26 | 0 |  | 41 | 2026-12-12 | 14 |
-| 2 | 2026-12-19 | 7 |  | 22 | 2026-11-03 | 53 |  | 42 | 2026-12-12 | 14 |
-| 3 | 2026-12-12 | 14 |  | 23 | 2026-12-17 | 9 |  | 43 | 2026-12-12 | 14 |
-| 4 | 2026-12-24 | 2 |  | 24 | 2026-12-17 | 9 |  | 44 | 2026-12-26 | 0 |
-| 5 | 2026-12-22 | 4 |  | 25 | 2026-12-05 | 21 |  | 45 | 2026-12-26 | 0 |
-| 6 | 2026-12-19 | 7 |  | 26 | 2026-11-07 | 49 |  | 46 | 2026-12-26 | 0 |
-| 7 | 2026-12-26 | 0 |  | 27 | 2026-12-19 | 7 |  | 47 | 2026-11-14 | 42 |
-| 8 | 2026-12-05 | 21 |  | 28 | 2026-12-03 | 23 |  | 48 | 2026-11-12 | 44 |
-| 9 | 2026-12-19 | 7 |  | 29 | 2026-12-08 | 18 |  | 49 | 2026-12-12 | 14 |
-| 10 | 2026-12-19 | 7 |  | 30 | 2026-12-01 | 25 |  | 50 | 2026-12-05 | 21 |
-| 11 | 2026-12-05 | 21 |  | 31 | 2026-11-03 | 53 |  | 51 | 2026-12-26 | 0 |
-| 12 | 2026-12-15 | 11 |  | 32 | 2026-11-26 | 30 |  | 52 | 2026-12-01 | 25 |
-| 13 | 2026-12-01 | 25 |  | 33 | 2026-11-12 | 44 |  | 53 | 2026-12-17 | 9 |
-| 14 | 2026-12-24 | 2 |  | 34 | 2026-12-22 | 4 |  | 54 | 2026-12-10 | 16 |
-| 15 | 2026-12-08 | 18 |  | 35 | 2026-11-12 | 44 |  | 55 | 2026-12-17 | 9 |
-| 16 | 2026-12-10 | 16 |  | 36 | 2026-11-24 | 32 |  |  |  |  |
-| 17 | 2026-12-12 | 14 |  | 37 | 2026-12-10 | 16 |  |  |  |  |
-| 18 | 2026-12-24 | 2 |  | 38 | 2026-12-05 | 21 |  |  |  |  |
-| 19 | 2026-12-24 | 2 |  | 39 | 2026-12-17 | 9 |  |  |  |  |
-| 20 | 2026-12-26 | 0 |  | 40 | 2026-12-15 | 11 |  |  |  |  |
+| result | last_date | days_since |
+| --- | --- | --- |
+| 1 | 2026-11-10 | 46 |
+| 2 | 2026-12-19 | 7 |
+| 3 | 2026-12-12 | 14 |
+| 4 | 2026-12-24 | 2 |
+| 5 | 2026-12-22 | 4 |
+| 6 | 2026-12-19 | 7 |
+| 7 | 2026-12-26 | 0 |
+| 8 | 2026-12-05 | 21 |
+| 9 | 2026-12-19 | 7 |
+| 10 | 2026-12-19 | 7 |
+| 11 | 2026-12-05 | 21 |
+| 12 | 2026-12-15 | 11 |
+| 13 | 2026-12-01 | 25 |
+| 14 | 2026-12-24 | 2 |
+| 15 | 2026-12-08 | 18 |
+| 16 | 2026-12-10 | 16 |
+| 17 | 2026-12-12 | 14 |
+| 18 | 2026-12-24 | 2 |
+| 19 | 2026-12-24 | 2 |
+| 20 | 2026-12-26 | 0 |
+| 21 | 2026-12-26 | 0 |
+| 22 | 2026-11-03 | 53 |
+| 23 | 2026-12-17 | 9 |
+| 24 | 2026-12-17 | 9 |
+| 25 | 2026-12-05 | 21 |
+| 26 | 2026-11-07 | 49 |
+| 27 | 2026-12-19 | 7 |
+| 28 | 2026-12-03 | 23 |
+| 29 | 2026-12-08 | 18 |
+| 30 | 2026-12-01 | 25 |
+| 31 | 2026-11-03 | 53 |
+| 32 | 2026-11-26 | 30 |
+| 33 | 2026-11-12 | 44 |
+| 34 | 2026-12-22 | 4 |
+| 35 | 2026-11-12 | 44 |
+| 36 | 2026-11-24 | 32 |
+| 37 | 2026-12-10 | 16 |
+| 38 | 2026-12-05 | 21 |
+| 39 | 2026-12-17 | 9 |
+| 40 | 2026-12-15 | 11 |
+| 41 | 2026-12-12 | 14 |
+| 42 | 2026-12-12 | 14 |
+| 43 | 2026-12-12 | 14 |
+| 44 | 2026-12-26 | 0 |
+| 45 | 2026-12-26 | 0 |
+| 46 | 2026-12-26 | 0 |
+| 47 | 2026-11-14 | 42 |
+| 48 | 2026-11-12 | 44 |
+| 49 | 2026-12-12 | 14 |
+| 50 | 2026-12-05 | 21 |
+| 51 | 2026-12-26 | 0 |
+| 52 | 2026-12-01 | 25 |
+| 53 | 2026-12-17 | 9 |
+| 54 | 2026-12-10 | 16 |
+| 55 | 2026-12-17 | 9 |
+
+
 
 ## How It Works
 
 Vietlott blocks non-Vietnam IPs ([issue #13](https://github.com/vietvudanh/vietlott-data/issues/13)), so crawling runs on a scheduled local runner (`bin/github_data.sh`) and commits updated data back to GitHub.
 
 For architecture and runner setup, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). For performance and speed metrics comparing Go vs Python, see [docs/BENCHMARK.md](docs/BENCHMARK.md).
+
 
 ## Installation & Usage
 
@@ -303,3 +343,4 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE).
 <div align="center">
   <strong>If you find this project useful, please consider giving it a star!</strong>
 </div>
+
